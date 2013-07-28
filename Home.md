@@ -13,7 +13,7 @@ If you're here to report a bug, you'll have to log in, because we've been gettin
 ## Developer Resources
 
 You can
- * [check out the source code](GitHttpCheckout) via git
+ * check out the source code via git (GitHttpCheckout, to be written)
  * browse the [source code](tree)
  * browse the [revision log](commits).
 More general instructions on accessing the repository are at GitCheckout.
