@@ -1,4 +1,4 @@
-"[wiki:PositionIndependentCode]" is machine code which eschews the use of absolute addresses when branching.  
+"[[PositionIndependentCode]]" is machine code which eschews the use of absolute addresses when branching.  
 
 Instead, all branching is relative, either to the current program counter, or to some common point of reference.
 For example:
@@ -8,6 +8,6 @@ For example:
 
 ----
 
- * [wiki:NativeCodeLarceny]s use PositionIndependentCode.  
- * PetitLarceny does not use position independent code; instead it emits C (or NASM) source with references to labels in the text segment that must be resolved at link time, at the latest.
+ * [[NativeCodeLarceny]]s use [[PositionIndependentCode]].  
+ * [[PetitLarceny]] does not use position independent code; instead it emits C (or NASM) source with references to labels in the text segment that must be resolved at link time, at the latest.
 

@@ -14,10 +14,10 @@ One reason it is good for `setrtn; invoke` to be an IA32 `call` and `return` to 
 
 See also:
 
-* SassyInvoke
+* [[SassyInvoke]]
 
-* IntelsOptimizationRules
+* [[IntelsOptimizationRules]]
 
-* [wiki:IAssassinSetrtnInvoke]
+* [[IAssassinSetrtnInvoke]]
 
-* ticket:406
+* ticket #406

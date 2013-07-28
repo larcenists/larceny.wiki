@@ -35,7 +35,7 @@ The `rep:ustring` representation should be added, and new entries should be adde
 
 ----
 
-## Felix's notes on [wiki:IAssassinLarceny IA32]
+## Felix's notes on [[IA32|IAssassinLarceny]]
 
 See changeset:4138, changeset:4142, and changeset:4143. (Note also the broader changes of changeset:4141.)
 
@@ -44,7 +44,7 @@ See changeset:4138, changeset:4142, and changeset:4143. (Note also the broader c
 
 ----
 
-## Felix's notes on PetitLarceny
+## Felix's notes on [[PetitLarceny]]
 
 see changeset:4139 and changeset:4144.  Note also the broader changes of changeset:4141.
 

@@ -74,7 +74,7 @@ Larceny offers several extensions to [R6RS](http://www.r6rs.org/) syntax and sem
 
  * Larceny recognizes the `#!fold-case`, `#!no-fold-case`, `#!r5rs`, `#!err5rs`, and `#!larceny` flags, which enable several extensions to the [R6RS](http://www.r6rs.org/) lexical syntax.  See LexicalConversion.
 
- * Larceny extends the domains of several standard procedures.  [R6RS](http://www.r6rs.org/) programs that violate the [R6RS](http://www.r6rs.org/) specification and rely upon the [R6RS](http://www.r6rs.org/) exception semantics to handle those violations will need to use Larceny's [wiki:SpankyMode R6RS-conforming mode] (not yet implemented) instead of Larceny's [R6RS](http://www.r6rs.org/)-compatible mode.
+ * Larceny extends the domains of several standard procedures.  [R6RS](http://www.r6rs.org/) programs that violate the [R6RS](http://www.r6rs.org/) specification and rely upon the [R6RS](http://www.r6rs.org/) exception semantics to handle those violations will need to use Larceny's [[R6RS-conforming mode|SpankyMode]] (not yet implemented) instead of Larceny's [R6RS](http://www.r6rs.org/)-compatible mode.
 
 ## Alternatives to [R6RS](http://www.r6rs.org/)
 

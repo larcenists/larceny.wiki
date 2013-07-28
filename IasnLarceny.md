@@ -1,1 +1,1 @@
-An alias for [wiki:IAssassinLarceny]
+An alias for [[IAssassinLarceny]]

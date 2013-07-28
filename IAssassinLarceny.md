@@ -1,14 +1,14 @@
-One of the LarcenyVariants; this one uses the SassyAssembler as a backend for generating IntelArchitecture (IA32, aka x86, Pentium, etc) machine code.  The name is sometimes abbreviated IasnLarceny, or just Iasn.
+One of the [[LarcenyVariants]]; this one uses the [[SassyAssembler]] as a backend for generating [[IntelArchitecture]] (IA32, aka x86, Pentium, etc) machine code.  The name is sometimes abbreviated [[IasnLarceny]], or just Iasn.
 
-A PetitLarcenyDerivative, derived from PetitLarceny/Nasm, by taking the Nasm backend and porting it almost directly to emit Sassy code rather than Nasm code.  
- * Since it now keeps its code in bytevectors, and the code is position independent (to survive forced-migration by the garbage collector), PnkFelix thinks of [wiki:IAssassinLarceny] as a NativeCodeLarceny variant.
- * Making it use PositionIndependentCode required changes to the `setrtn`, `invoke`, and `jump` instructions.    
+A [[PetitLarcenyDerivative]], derived from [[PetitLarceny-Nasm]], by taking the Nasm backend and porting it almost directly to emit Sassy code rather than Nasm code.  
+ * Since it now keeps its code in bytevectors, and the code is position independent (to survive forced-migration by the garbage collector), PnkFelix thinks of [[IAssassinLarceny]] as a [[NativeCodeLarceny]] variant.
+ * Making it use [[PositionIndependentCode]] required changes to the `setrtn`, `invoke`, and `jump` instructions.    
    * (There may be others as well that PnkFelix isn't thinking of at the moment...)
 
-Unfortunately, SassyIsDogSlow.  :(  Using Sassy can be much slower than invoking Nasm, it seems.  But its not clear whether this is an inherent problem with Sassy itself or some problem with the code we are constructing to pass to Sassy.  (PnkFelix suspects the former is hurting us more than the latter.)
+Unfortunately, [[SassyIsDogSlow]].  :(  Using Sassy can be much slower than invoking Nasm, it seems.  But its not clear whether this is an inherent problem with Sassy itself or some problem with the code we are constructing to pass to Sassy.  (PnkFelix suspects the former is hurting us more than the latter.)
 
 See also:
-* JumpOnSassy
+* [[JumpOnSassy]]
 
 ----
 

@@ -4,9 +4,9 @@ The features listed below may be supported by Larceny but are _deprecated_.  The
 
 If a deprecated syntax is mandated by the R6RS, then Larceny supports the syntax only in R6RS-compatible and R6RS-conforming modes.  Some of the deprecated R6RS procedures may be supported in R5RS and ERR5RS modes just because it is more convenient for the implementors to support them in all modes than to provide and to test them only in R6RS modes.
 
- * [wiki:DeprecatedSystemProcedures Deprecated System Procedures]
- * [wiki:DeprecatedLarcenyExtensions Deprecated Larceny Extensions]
- * [wiki:DeprecatedSRFIs Deprecated SRFIs]
- * [wiki:DeprecatedR5RSSyntaxAndProcedures Deprecated R5RS Syntax and Procedures]
- * [wiki:DeprecatedR6RSSyntaxAndProcedures Deprecated R6RS Syntax and Procedures]
+ * [[Deprecated System Procedures|DeprecatedSystemProcedures]]
+ * [[Deprecated Larceny Extensions|DeprecatedLarcenyExtensions]]
+ * [[Deprecated SRFIs|DeprecatedSRFIs]]
+ * [[Deprecated R5RS Syntax and Procedures|DeprecatedR5RSSyntaxAndProcedures]]
+ * [[Deprecated R6RS Syntax and Procedures|DeprecatedR6RSSyntaxAndProcedures]]
 
