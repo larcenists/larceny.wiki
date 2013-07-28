@@ -18,7 +18,7 @@ You can
  * browse the [revision log](commits).
 More general instructions on accessing the repository are at GitCheckout.
 
-Larceny is built and tested nightly on several machines.  You can view the raw [summary log files](http://larceny.ccs.neu.edu/nightly/) for the previous night's build.  ([CDash](http://larceny.ccs.neu.edu/dart/index.php?project=Larceny) used to provide a much better view, with history, but we need to move that system to new host hardware (see also [MoreAboutCdash](wiki/MoreAboutCdash)).)   Currently we still have to do some ReleasePackaging manually before a release, but we hope to integrate that into the autobuild process eventually.
+Larceny is built and tested nightly on several machines.  You can view the raw [summary log files](http://larceny.ccs.neu.edu/nightly/) for the previous night's build.  ([CDash](http://larceny.ccs.neu.edu/dart/index.php?project=Larceny) used to provide a much better view, with history, but we need to move that system to new host hardware (see also [[MoreAboutCdash]]).)   Currently we still have to do some ReleasePackaging manually before a release, but we hope to integrate that into the autobuild process eventually.
 
 [Documentation](http://larceny.ccs.neu.edu/doc) is also autobuilt nightly.  If you think an error is occurring, check the [documentation build log](http://larceny.ccs.neu.edu/doc/buildlog.html).
 
