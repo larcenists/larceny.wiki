@@ -36,15 +36,15 @@ We also have a user mailing list: [https://lists.ccs.neu.edu/bin/listinfo/larcen
 
 ----
  
-## Help with Trac
+## Help with Github
 
- * TracGuide --  Built-in Documentation
- * [The Trac project](http://projects.edgewall.com/trac/) -- Trac Open Source Project
- * [Trac FAQ](http://projects.edgewall.com/trac/wiki/TracFaq) -- Frequently Asked Questions
- * TracSupport --  Trac Support
+ * TODO
 
-## Help with Subversion
- * SvnBranchThenMerge
- * Vendor branches: http://svnbook.red-bean.com/en/1.0/ch07s04.html
+## Help with Git
 
-For a complete list of local wiki pages, see TitleIndex.
+ * TODO
+
+ * outdated svn material: SvnBranchThenMerge
+ * outdated svn material: Vendor branches: http://svnbook.red-bean.com/en/1.0/ch07s04.html
+
+For a complete list of local wiki pages, see [_pages](_pages).
