@@ -1,0 +1,1 @@
+It holds the currently executing closure.  Always.  (or almost always.)  Its a Larceny/MacScheme runtime invariant.
