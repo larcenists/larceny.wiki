@@ -106,11 +106,11 @@ Custom ports are not deprecated per se, but certain aspects of the R6RS API for 
 
 In addition, programmers should be aware that custom ports are unlikely to be as fast as Larceny's file, bytevector, or string ports and should not be used when a file, bytevector, or string port could be used instead.  In Larceny, custom binary ports are faster than custom textual ports, and custom input-only and output-only ports are much faster than custom input/output ports.
 
-h4. `get-port-position` on custom ports
+#### `get-port-position` on custom ports
 
 Custom implementations of `get-port-position` cannot work reliably, because there is no way for a buffered port to tell the custom implementation about the current position within a buffer, and all ports use lookahead buffering at the very least.  Larceny ignores custom implementations of `get-port-position` and computes accurate port positions (in bytes for binary ports, in characters for textual ports) for all ports, whether built-in or custom.
 
-h4. custom input/output ports
+#### custom input/output ports
 
 Custom input/output ports cannot work reliably in general, because all ports support lookahead buffering (for procedures such as `lookahead-u8`,  `lookahead-char`, and `port-eof?`) but there is no portable way for the i/o system to tell a custom port to correct for a lookahead byte or character when switching from input to output.  Larceny requires custom input/output ports to support `set-port-position!` by providing a custom procedure that accepts accurate positions (in bytes for binary ports, in characters for textual ports).  Larceny then calls `set-port-position!` on the custom input/output ports when a switch from input to output requires adjustment for lookahead.
 
