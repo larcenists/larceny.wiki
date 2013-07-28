@@ -1,5 +1,3 @@
-= The Larceny Project Wiki =
-
 ## Main Larceny Web Site
 
 To download executable versions of Larceny, please go to Larceny's main web site:
