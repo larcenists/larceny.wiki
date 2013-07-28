@@ -3,7 +3,7 @@
 To download executable versions of Larceny, please go to Larceny's main web site:
 [www.larcenists.org](http://www.larcenists.org/).
 
-Larceny's Trac site, which includes the page you are reading, is used by Larceny's developers and by advanced users who want to build the latest version or a customized version of Larceny.  This Trac site is also the right place for any user to report a bug in Larceny.
+Larceny's Github site, which includes the page you are reading, is used by Larceny's developers and by advanced users who want to build the latest version or a customized version of Larceny.  This site can be used to file bugs against Larceny.
 
 ## Bug/Ticket Submissions
 
