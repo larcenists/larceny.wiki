@@ -1,6 +1,6 @@
 ( see also CommonLarcenyNotes )
 
-h2. Architecture Tests:
+## Architecture Tests:
  * Sparc: untested
  * PPC: fails during initial startup; stacktrace is a bit scary.
  * IA32: 
@@ -9,7 +9,7 @@ h2. Architecture Tests:
   * Somethings going wrong with the preprocessing step for `(build-runtime-system)` on Poblano, but Felix does not think it is a fundamental bug.
    * A (hopefully short term) workaround is to copy the `SchemeObject.cs` file off of artichoke and onto poblano.
 
-h2. src/Build/dotnet.sch Notes
+## src/Build/dotnet.sch Notes
 
 Currently, to build on mono, you need to pass the options `'mono 'clr-2.0` to the `larceny-setup` procedure.  So for example, on Linux hosting atop Larceny Felix does:
 <pre><code>
@@ -28,7 +28,7 @@ Currently, to build on mono, you need to pass the options `'mono 'clr-2.0` to th
 
 ----
 
-h2. dotnet.heap.exe (CommonLarceny.exe) Notes
+## dotnet.heap.exe (CommonLarceny.exe) Notes
 
 ~~Then, when you want to run the `dotnet.heap.exe` executable, you currently need to pass a flag telling it to use the .NET 2.0 compatible runtime:~~
 <pre><code>
@@ -42,7 +42,7 @@ h2. dotnet.heap.exe (CommonLarceny.exe) Notes
  * This is no longer a problem; see changeset:4689.
 ----
 
-h2. JavaDot notes
+## JavaDot notes
 
 The `enable-dotnet!` procedure does not work yet.  When I invoke it, I get an exception with the following stack trace:
 <pre><code>
@@ -81,14 +81,14 @@ debug> q
 
 ----
 
-h2. TeachPack and Demo notes
+## TeachPack and Demo notes
 
  * First, see note above; `(enable-dotnet!)` does not work, and so `event-handling-demo2.sch` does not work.
  * ~~Also, the TeachPacks also had a type mismatch problem that Mono's runtime exposed; filed as Ticket #464.~~
 
 ----
 
-h2. WinForms Notes
+## WinForms Notes
 
 Also, it looks like some "standard" libraries like `System.Windows.Forms` are not available unless one builds with the option `-pkg:dotnet`.  Felix will look into making this part of the standard Mono build.
 
@@ -107,7 +107,7 @@ Number of items = 1
 
 ----
 
-h2. Performance Notes
+## Performance Notes
 
 Mono seems to take a long long time to get through the steps after it prints `In interactive-entry-point`.  Felix will spend some idle cycles attempting to profile the code to determine where that time is going.
  * Here's a timed run on artichoke:

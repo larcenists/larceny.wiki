@@ -1,6 +1,6 @@
 == [wiki:R7RSconversion R7RS conversion] ==
 
-h2. look into these as time permits
+## look into these as time permits
  * FfiTodo
  * LibrariesTodo
  * InlineNativeAssemblyInMacscheme
@@ -8,7 +8,7 @@ h2. look into these as time permits
  * SaneMacrosTodo
  * ModuleSystemTodo
 
-h2. v0.99
+## v0.99
  * alternative representations for strings
  * reader customization
  * Left over from v0.92 and v0.93 (possibly done by now):
@@ -17,7 +17,7 @@ h2. v0.99
    * SassyBackendTodo
    * PerformanceTodo
 
-h2. v0.98
+## v0.98
  * TopLevel
  * SemanticsConversion
  * RepresentationInference
@@ -25,7 +25,7 @@ h2. v0.98
  * TwobitCompilerTodo
  * DeveloperManualTodo
 
-h2. v0.97
+## v0.97
  * CommonLarcenyTodo
  * Educational Support
  * SRFI 97
@@ -35,12 +35,12 @@ h2. v0.97
  * WhyTwobitIsSlow
  * ArithmeticConversion
 
-h2. CommonLarcenyTodo
+## CommonLarcenyTodo
 
-h2. Educational Support
+## Educational Support
  * BeginnerLanguage
  * Stepper
  * Editor
 
-h2. Felix's research
+## Felix's research
  * GarbageFirstTodo

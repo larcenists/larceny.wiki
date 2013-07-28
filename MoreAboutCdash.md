@@ -32,7 +32,7 @@ Nightly builds are performed on several different machines.
          * `checkout-svn-mail` is not under source control because we don't want to make the email and server addresses public.
 
 
-h2. Old Documentation
+## Old Documentation
 
 Felix plans to document CDash a bit here.
 

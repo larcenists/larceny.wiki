@@ -4,7 +4,7 @@ Twobit is an order of magnitude slower than the fastest Scheme compilers: Chez S
 
 Furthermore, before v0.96, Twobit took an outrageously long time to macro-expand large quasiquote forms (ticket:65) and to perform CSE and/or representation inference on certain large programs.  These pathological misbehaviors were limited in v0.96.  Though some of the underlying problems still remain, it looks like we can now begin to focus on the speed of Twobit on more typical inputs.
 
-h2. Overall Compilation Speed
+## Overall Compilation Speed
 
 The `nboyer` benchmark is 770 lines long, including a long block comment at the beginning.  The `compiler` benchmark is 11693 dense lines of code.  Here's how long it takes (in milliseconds) to load (or to compile) the `nboyer` and `compiler` benchmarks on the Solaris and Linux machines we have been using for benchmarking:
 <pre><code>
@@ -24,7 +24,7 @@ On our Linux machine, it looks as though Twobit compiles 500 to 2000 lines per s
 
 Note that Twobit compiles about as fast on our relatively slow Solaris machine as on our Linux machine.  That's a clue.
 
-h2. Timing Individual Phases
+## Timing Individual Phases
 
 The figures above show that Twobit's global optimizations take a lot of time.  Here's a little program that times initial segments of the compilation process:
 <pre><code>

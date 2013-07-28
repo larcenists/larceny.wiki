@@ -27,7 +27,7 @@ e.g.
 
 Now your branch directory holds a new copy of the source tree, and you are free to hack on code and commit your changes, without worrying about corrupting the trunk.
 
-h2. Merging
+## Merging
 
 After you are done with development and have a feature that is ready to be committed to the trunk, you do a _merge_.  
 

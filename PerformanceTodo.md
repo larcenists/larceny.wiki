@@ -2,7 +2,7 @@
 
 This is pretty much Will's department.  Though we of course should be inspired by the peepholes that are currently implemented on Sparc as TODO's for the other backends.
 
-h2. Intel x86 Backend
+## Intel x86 Backend
 
 * Did Lars consider using the segment registers in "special ways"?  
   * Are those even available to us?
@@ -34,11 +34,11 @@ h2. Intel x86 Backend
 
 * IntelsOptimizationRules
 
-h2. PowerPC Backend
+## PowerPC Backend
 
 What PowerPC backend?
 
-h2. Standard C Backend
+## Standard C Backend
 
-h2. CLR Backend
+## CLR Backend
 

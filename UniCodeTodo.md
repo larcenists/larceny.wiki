@@ -13,7 +13,7 @@ syntax that would have made cross-compilation more difficult.
 
 ----
 
-h2. Will's notes on what remains to be done for the SPARC.
+## Will's notes on what remains to be done for the SPARC.
 
 BTW, we really need a more complete set of operations on bytevectors.
 
@@ -35,7 +35,7 @@ h3. `Compiler/common.imp.sch`
 
 ----
 
-h2. Felix's notes on [wiki:IAssassinLarceny IA32]
+## Felix's notes on [wiki:IAssassinLarceny IA32]
 
 See changeset:4138, changeset:4142, and changeset:4143. (Note also the broader changes of changeset:4141.)
 
@@ -44,7 +44,7 @@ See changeset:4138, changeset:4142, and changeset:4143. (Note also the broader c
 
 ----
 
-h2. Felix's notes on PetitLarceny
+## Felix's notes on PetitLarceny
 
 see changeset:4139 and changeset:4144.  Note also the broader changes of changeset:4141.
 
@@ -53,7 +53,7 @@ see changeset:4139 and changeset:4144.  Note also the broader changes of changes
 
 ----
 
-h2. Will's notes
+## Will's notes
 
 Right.
 

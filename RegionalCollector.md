@@ -1,6 +1,6 @@
 This page documents how to invoke the experimental regional collector, some command line parameters to modify its behavior, and pointers on how to find certain things in the source code (such as where the major/minor collection selection policy is implemented).
 
-h2. Running the Regional Renewal Older First (RROF) Collector
+## Running the Regional Renewal Older First (RROF) Collector
 
 The command line parameter `-rrof` turns on the Regional Collector.
 
@@ -24,7 +24,7 @@ Pre-built copies of the regional collector are available on `poblano.ccs.neu.edu
 
 Generally you should either make your own checkout of the `incrsumz` branch or trust the auto-built copy built on the `henchman` account on Poblano.
 
-h2. Command Line Options for RROF
+## Command Line Options for RROF
 
  * `-rrof` : turns on Regional collector.
 
@@ -98,10 +98,10 @@ h2. Command Line Options for RROF
 </code></pre>
     will wave off collection of a region when its summary exceeds 4_R_
 
-h2. Minimum Mutator Utilization (MMU) gathering, dumping, and interpreting
+## Minimum Mutator Utilization (MMU) gathering, dumping, and interpreting
 
 (moved information to MinMutUtilization )
 
-h2. Generating Plots
+## Generating Plots
 
 The components of the Regional Collector contribute to time and memory overhead.  Felix has written a series of scripts to help generate plots (via gnuplot) of the time and memory usage of all of Larceny's collectors.  See GnuplotScripts

@@ -19,7 +19,7 @@ of `clr/default-marshal-out`
 (FIXME: Except it doesn't work on null).
 
 
-h2. Conversions From Common Larceny to .NET
+## Conversions From Common Larceny to .NET
 
 As implemented by  `clr/default-marshal-out`.
 <pre><code>
@@ -64,7 +64,7 @@ As implemented by  `clr/default-marshal-out`.
 For procedures, the closest match would be `System.Delegate` or `System.MulticastDelegate`.
 
 
-h2. Conversions From .NET to Common Larceny
+## Conversions From .NET to Common Larceny
 
 As implemented by  `clr/default-marshal-in`.
 <pre><code>
@@ -113,7 +113,7 @@ As implemented by  `clr/default-marshal-in`.
 +---------------------+------------------------------+
 </code></pre>
 
-h2. Notes
+## Notes
 
 .NET methods that consume numeric arguments do not work unless the right 
 type of numbers are used. Specifically, if a method expects a double, and an 

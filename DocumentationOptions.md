@@ -8,7 +8,7 @@ I have been hunting around on the net in search of a means to document the Larce
  * An easy-to-use interface, namely the ability to type near-plain text (e.g. WikiFormatting)
  * The ability to convert the original documentation into a number of alternative formats (e.g. HTML, LaTeX, PDF)
 
-h2. reStructuredText
+## reStructuredText
 
 One promising option that I have found is reStructuredText (RST). RST is supported by the Trac Wiki through the use of processors. It appears to be as easy to use as WikiFormatting, and provides similar options for formatting, sectioning, etc. WikiRestructuredText contains more details on the use of RST in the Wiki. 
 
@@ -40,7 +40,7 @@ tail +3 filename | tac | tail +2 | tac
 
 Now ... is there a way to mass export pages from the Wiki? Specifically, could we export the subset of pages from the Wiki that are only documentation pages? Perhaps through `trac-admin` ... ?
 
-h2. AsciiDoc
+## AsciiDoc
 
 AsciiDoc is another option that JesseTov and PnkFelix came across.  It seems very comprehensive; it has a backend for DocBook, which seems like its primary target, but there is also an experimental LaTeX backend.
 

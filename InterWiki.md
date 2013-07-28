@@ -2,7 +2,7 @@
 
 _(since [milestone:0.10])_
 
-h2. Definition
+## Definition
 
 An InterWiki link can be used for referring to a Wiki page
 located in another Wiki system, and by extension, to any object
@@ -12,7 +12,7 @@ mapping can be done.
 At the extreme, InterWiki prefixes can even be used to simply introduce
 links to new protocols, such as `tsvn:` used by TortoiseSvn.
 
-h2. Link Syntax
+## Link Syntax
 
 <pre><code>
 <target_wiki>(:<identifier>)+
@@ -34,13 +34,13 @@ will be replaced by corresponding arguments.
 The argument list is formed by splitting the page identifier
 using the ":" separator.
 
-h2. Examples
+## Examples
 
 If the following is an excerpt of the InterMapTxt page:
 
 <pre><code>
 h1. InterMapTxt
-h2. This is the place for defining InterWiki prefixes
+## This is the place for defining InterWiki prefixes
 
 Currently active prefixes: [[InterWiki]]
 

@@ -29,7 +29,7 @@ being compiled.
 What follows are Will's notes, written during his investigation and
 revised to eliminate misleading data or false conclusions.
 
-h2. Instrumentation
+## Instrumentation
 
 Larceny v0.963 is instrumented so we can tell how much of the Twobit compiler's time
 is spent in its various passes.  This instrumentation is not complete: we cannot
@@ -52,7 +52,7 @@ But we can easily tell how much time is spent in the following passes:
                   generation of machine code (native Larceny) or C code (Petit Larceny)
 </code></pre>
 
-h2. Measurements
+## Measurements
 
 Timings in milliseconds for `compile-file` on a synthetic
 input that defines a single procedure `f`, with three arguments,
@@ -111,7 +111,7 @@ LOC   (ANF) pass0 pass1 pass2 pass3 pass4  assembly    cpu  elapsed   MB
 65536 (>40000)	0  1640	  430  2460  5140   259810  272870   278352  154
 </code></pre>
 
-h2. Investigation
+## Investigation
 
 h3. Minor Progress
 

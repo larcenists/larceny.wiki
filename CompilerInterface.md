@@ -27,7 +27,7 @@ definitions of various procedures such as `load` and
 `compile-file`, which are scattered throughout
 Larceny's current code base.
 
-h2. Host Systems
+## Host Systems
 
 At this time, the only host systems that still work are
 Larceny and PLT Scheme v37x.
@@ -56,14 +56,14 @@ then Twobit's own `hash.sch` and `hashtable.sch` are
 _not_ loaded, and `driver-larceny.sch` is loaded
 instead of `driver-twobit.sch`.
 
-h2. Front Ends
+## Front Ends
 
 When Twobit is loaded, its macro expander must not overwrite
 the existing macro expander until the new macro expander has
 been completely loaded.
 That involves some magic that Will still doesn't understand.
 
-h2. Back Ends
+## Back Ends
 
 For each back end, there are two compiler tables that must
 match the assembler provided for the back end.
@@ -76,7 +76,7 @@ procedures.
 What's more, the ERR5RS/R6RS runtime system also redefines
 `load` and `compile-file`.
 
-h3. Compiler Tables
+### Compiler Tables
 
 All back ends must implement the MacSchemeInstructionSet
 along with the basic primops listed in
@@ -107,7 +107,7 @@ invariants documented in those files, which is not as easy
 as it should be.  If you make any changes to the tables used
 by representation inference, then you should test thoroughly.
 
-h3. Heap Dumping
+### Heap Dumping
 
 Some back ends override the usual heap-dumping routines,
 which are defined in `src/Asm/Shared/dumpheap.sch`:
@@ -123,7 +123,7 @@ Standard-C/dumpheap-unix.sch
 Standard-C/dumpheap-win32.sch
 </code></pre>
 
-h3. Compiling Files
+### Compiling Files
 
 The `compile-file`, `compile313`, `assemble313`,
 and `make-fasl` procedures are defined in
@@ -156,7 +156,7 @@ lib/Base/dotnet-compile-file.sch
 lib/Base/petit-compile-file.sch
 </code></pre>
 
-h3. Loading Files
+### Loading Files
 
 The `load` procedure is defined or redefined in several
 different places:

@@ -14,29 +14,29 @@ The remaining incompatibilities omit R5RS features Larceny will retain for backw
 
 h1. Other language changes since R5RS
 
-h2. R7RS libraries
+## R7RS libraries
 
 R7RS libraries will be implemented on top of Larceny's support for R6RS libraries, and Larceny's ERR5RS mode will be replaced by an R7RS-compatible top level.  This is the biggest and most important item, but the lexical syntax should be updated first.
 
-h2. Exceptions
+## Exceptions
 
 R7RS exceptions are mostly compatible with Larceny's R6RS-compatible exceptions, but the `error` procedure is different.
 
-h2. SRFI 9 records
+## SRFI 9 records
 
 Unless the R7RS is somehow different from SRFI 9, this is trivial.
 
-h2. Bytevectors
+## Bytevectors
 
 The lexical syntax is different, and most of the procedures have different names.  At least one procedure has the same name but takes its arguments in a different order.
 
-h2. Vectors
-h2. `read-line`
-h2. `flush-output-port`
+## Vectors
+## `read-line`
+## `flush-output-port`
 
 If these are compatible with the R6RS, then Larceny has nothing more to do here.
 
-h2. Ports
+## Ports
 
 R7RS ports aren't the same as R6RS ports, thank goodness, but Will doesn't yet know whether there are any outright conflicts.  Part of the API will be different.
 
@@ -48,115 +48,115 @@ The new `open-binary-input-file` procedure conflicts with Larceny's existing pro
 
 New procedures: `open-binary-input-file`, `read-u8`, `peek-u8`, `u8-ready?`, `read-bytevector`, `read-bytevector!`, `write-shared`, `write-simple`, `write-u8`, `write-bytevector`.  The `peek-u8` and `u8-ready?` procedures could pose a problem.
 
-h2. String ports
-h2. Bytevector ports
+## String ports
+## Bytevector ports
 
 With luck, these will be mostly compatible with Larceny's existing string and bytevector ports.
 
-h2. `write` and `write-simple`
+## `write` and `write-simple`
 
 The R7RS `write` procedure will write R7RS-specific syntax.  Interoperability with R6RS-specific syntax is likely to pose a problem.
 
-h2. `eof-object`
+## `eof-object`
 
 Already provided.
 
-h2. Syntax definitions
+## Syntax definitions
 
 Syntax definitions are allowed wherever variable definitions are allowed, but the scope rules are probably different from R6RS.
 
-h2. `syntax-rules` ellipsis
+## `syntax-rules` ellipsis
 
 Already provided.
 
-h2. `syntax-error`
+## `syntax-error`
 
 Unknown.
 
-h2. `letrec*`
+## `letrec*`
 
 Already provided.
 
-h2. Multiple values
+## Multiple values
 
 The `define-values`, `let-values`, and `let*-values` forms are already implemented.
 
-h2. `case` and `=>`
+## `case` and `=>`
 
 The `=>` is now allowed in the else clause.
 
-h2. `case-lambda`
+## `case-lambda`
 
 In its own library.
 
-h2. `when` and `unless`
+## `when` and `unless`
 
 Already provided.
 
-h2. `eq?` and `eqv?` on procedures
+## `eq?` and `eqv?` on procedures
 
 Likely to change in final draft of R7RS.
 
-h2. `eqv?` on numbers
+## `eqv?` on numbers
 
 As in R6RS _except_ for NaNs.
 
-h2. `boolean=?` and `symbol=?`
+## `boolean=?` and `symbol=?`
 
 Already provided.
 
-h2. NaNs
+## NaNs
 
 Already provided, but the behavior of `eqv?` is probably different.
 
-h2. `log` takes a second argument
+## `log` takes a second argument
 
 Already provided.
 
-h2. `map` and `for-each` required to terminate on shortest argument list
+## `map` and `for-each` required to terminate on shortest argument list
 
 Incompatible with R6RS.
 
-h2. `member` and `assoc` take optional third argument
+## `member` and `assoc` take optional third argument
 
 Routine.
 
-h2. `finite?`, `infinite?`, `nan?`, `exact-integer?`, `square`, `exact-integer-sqrt`
+## `finite?`, `infinite?`, `nan?`, `exact-integer?`, `square`, `exact-integer-sqrt`
 
 Already provided except for `exact-integer?` and `square`.
 
-h2. `-` and `/` take one or more arguments
+## `-` and `/` take one or more arguments
 
 Already provided.
 
 FIXME: error in ninth draft of R7RS, list of changes.
 
-h2. `make-list`, `list-copy`, `list-set!`
-h2. `string-map`, `string-for-each`, `string->vector`
-h2. `vector-append`, `vector-copy`
-h2. `vector-map`, `vector-for-each`, `vector->string`
-h2. `vector-copy!`, `string-copy`
+## `make-list`, `list-copy`, `list-set!`
+## `string-map`, `string-for-each`, `string->vector`
+## `vector-append`, `vector-copy`
+## `vector-map`, `vector-for-each`, `vector->string`
+## `vector-copy!`, `string-copy`
 
 Already provided or routine, but some are incompatible with R6RS procedures.
 
-h2. Optional _start_ and _end_ arguments for some procedures
+## Optional _start_ and _end_ arguments for some procedures
 
 Probably routine, but may be incompatible with some R6RS procedures.
 
-h2. Some list procedures defined on circular lists
+## Some list procedures defined on circular lists
 
 Probably routine or already provided.
 
-h2. Unicode
+## Unicode
 
 Probably routine or already provided, but the `digit-value` procedure must be added.
 
-h2. New comment syntaxes
+## New comment syntaxes
 
 Already provided.
 
-h2. Lexical syntax for data with shared structure
-h2. New lexical syntaxes for strings and symbols
+## Lexical syntax for data with shared structure
+## New lexical syntaxes for strings and symbols
 
 The big problem here is interoperability with R6RS.
 
@@ -184,89 +184,89 @@ Syntactic differences between R6RS and R7RS:
 
 FIXME: error in ninth draft of R7RS, still shows exponent markers s, f, d, l.
 
-h2. `file-exists?` and `delete-file`
+## `file-exists?` and `delete-file`
 
 Already provided.
 
-h2. System environment, command line, and process exit status
+## System environment, command line, and process exit status
 
 May be incompatible with R6RS.
 
 The `emergency-exit` procedure bypasses dynamic-wind protection.
 
-h2. Time
+## Time
 
 Should be routine.
 
-h2. Integer division
+## Integer division
 
 Should be routine, but may conflict with R6RS.
 
-h2. `load` takes second argument
+## `load` takes second argument
 
 Could be a problem.
 
-h2. REPL syntax
+## REPL syntax
 
 Redefinition of procedures (but not syntax keywords) has retroactive effect.  Should be routine.
 
 
 h1. Incompatibilities with R6RS
 
-h2. Library syntax is different
-h2. `include`, `include-ci`, `include-library-declarations`, `cond-expand`
+## Library syntax is different
+## `include`, `include-ci`, `include-library-declarations`, `cond-expand`
 
 Should be routine.
 
-h2. Standard libraries are different
+## Standard libraries are different
 
 As with SRFI libraries, conflicts with R6RS names are likely.
 
-h2. No identifier syntax
+## No identifier syntax
 
 Okay.
 
-h2. No condition types
+## No condition types
 
 Might as well continue to use R6RS condition system.
 
-h2. Full Unicode not required
+## Full Unicode not required
 
 Reduces pressure to update Larceny's support for Unicode.
 
-h2. Full numeric tower is optional
+## Full numeric tower is optional
 
 R6RS procedures absent from R7RS: `real-valued?`, `rational-valued?`, `integer-valued?`, `div`, `mod`, `div-and-mod`, `div0`, `mod0`, `div0-and-mod0`.
 
-h2. Non-final expressions in body may return multiple values
+## Non-final expressions in body may return multiple values
 
 Will thought the R6RS allowed this as well.
 
-h2. Incompatible semantics for `map`, `for-each`
+## Incompatible semantics for `map`, `for-each`
 
 We'll use R7RS semantics, but may want to figure out how to make the semantics of these procedures mode-sensitive.
 
-h2. Optional third argument for `assoc` and `member`
+## Optional third argument for `assoc` and `member`
 
 Routine.
 
-h2. Extensions to `quasiquote`
+## Extensions to `quasiquote`
 
 Two R6RS extensions weren't adopted by R7RS.  Can probably just ignore this.
 
-h2. No mantissa width syntax
+## No mantissa width syntax
 
 As specified by the R6RS, the R6RS mantissa width syntax had no meaningful semantics anyway.
 
-h2. String ports as in SRFI 6, not R6RS
+## String ports as in SRFI 6, not R6RS
 
 Hooray.
 
-h2. Different lexical syntax for bytevectors
+## Different lexical syntax for bytevectors
 
 For interoperability, we'll have to support both syntaxes.
 
-h2. No specified value for `when` and `unless` expressions
+## No specified value for `when` and `unless` expressions
 
 Okay.
 
@@ -276,7 +276,7 @@ Major issues:
 
 h1. Interoperability between R6RS and R7RS
 
-h2. Lexical syntax
+## Lexical syntax
 
 The R6RS doesn't allow any extensions to the lexical syntax
 other than `#!` flags.  The R7RS apparently doesn't mind.
@@ -302,7 +302,7 @@ and `display` procedures exported by `(rnrs io)` and
 Larceny's native procedures will eventually be changed to use
 the R7RS lexical syntax, but there's no rush there.
 
-h2. Binding conflicts
+## Binding conflicts
 
 If a program imports both R6RS and R7RS libraries, then some of
 the imported identifiers may have incompatible bindings.

@@ -42,19 +42,19 @@ utf8               Unicode       O(n)           O(n)            n+20          n+
 
 The last two columns show the space that would be occupied by an n-character ASCII string in 32-bit and 64-bit implementations of Larceny.  On both 32-bit and 64-bit systems, the space should be rounded up to the next multiple of 8.
 
-h2. flat1
+## flat1
 
 This representation was used in Larceny through v0.93.  In Larceny v0.94, the use of this representation became a build-time option for users who do not need Unicode.
 
-h2. flat4
+## flat4
 
 A prototype of this representation was introduced in Larceny v0.93 and replaced the flat1 representation in v0.94, although the flat1 representation can still be specified at build time (for native Larceny) by changing one of the setup parameters.  (Note that Larceny's flat4 representation is _not_ UTF-32, because the constituent characters are boxed.  See the discussion of record2 below.)
 
-h2. record4
+## record4
 
 The main advantage of this representation over flat4 is that the length of a string can change dynamically.
 
-h2. record2
+## record2
 
 The main advantage of this representation over record4 is that long strings take about half as much space.  It may also improve performance when interoperating with external libraries that use UTF-16 encodings.
 
@@ -64,7 +64,7 @@ When `string-set!` is used to store a supplementary character into a record2 str
 
 In the future, we might consider using record2 in Common Larceny, where the flat4 representation is less efficient.  (Common Larceny has no boxed immediates, so all of the representations described here require `string-ref` to box its result and `string-set!` to unbox its argument.)  The record2 representation might result in faster conversions between Scheme and native .NET representations, although it appears that fast conversions can be obtained only by using a less compact representation that would make `string-ref` and `string-set!` run slower.
 
-h2. record1
+## record1
 
 The main advantage of this representation over record2 is that long strings of ASCII characters take about half as much space.
 
@@ -74,13 +74,13 @@ When `string-set!` is used to store a non-ASCII character into a record1 string 
 
 The record1 representation should become a build-time option for native Larceny and for Petit Larceny.
 
-h2. utf16
+## utf16
 
 The main advantage of this representation is ease of interoperation with external libraries that expect Unicode strings to be encoded in UTF-16.  The disadvantage is that `string-ref` and `string-set!` take O(n) time.  Caching will provide O(1) time for common access patterns, but storing a supplementary character into the string is likely to take O(n) time even with caching.
 
 For Larceny, the record2 representation is better than utf16 in almost every respect for almost all applications.
 
-h2. utf8
+## utf8
 
 The main advantage of this representation is ease of interoperation with external libraries that expect Unicode strings to be encoded in UTF-8.  The disadvantage is that `string-ref` and `string-set!` take O(n) time.  Caching will provide O(1) time for common access patterns, but storing a non-ASCII character into the string is likely to take O(n) time even with caching.
 
@@ -88,11 +88,11 @@ For Larceny, the record1 representation is better than utf8 provided most long s
 
 ----
 
-h2. Hash Tables
+## Hash Tables
 
 The auxiliary tables used by the record2 and record1 representations could be hash tables or association lists.  That is an attractive option for interpreted systems, but would make `string-ref` so complex that compilers would be unlikely to generate inline code for it.  As with generic arithmetic, compilers might generate inline code for the common case, trapping to out-of-line code for the uncommon case.
 
-h2. Multiprocessing
+## Multiprocessing
 
 The `string-ref` operation does not involve locking to exclude other `string-ref` operations, but it _may_ involve locking to exclude a concurrent `string-set!` or length-changing operation.  On most architectures, with the flat4 representation, a `string-ref` should never have to lock.  With the record2 and record1 representations, and strings of fixed size, a `string-ref` operation should not have to lock unless it accesses the auxiliary table.  With the record4, utf16, and utf8 representations (and some careful programming), a `string-ref` operation should never have to lock, even if the size of a string can change dynamically.
 
@@ -106,7 +106,7 @@ If the size of a string never changes, then fewer operations will have to wait. 
 
 ----
 
-h2. Space
+## Space
 
 All of the Unicode-capable representations require more space than the Latin-1 strings that Larceny used through v0.93.  The following table shows how many bytes it would take to represent the 10917 strings, with an average length of 14.476 characters, that reside in the initial heap image for Larceny v0.93.
 <pre><code>

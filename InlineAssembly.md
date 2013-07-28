@@ -2,7 +2,7 @@ Here are the ways PnkFelix has investigated implementing inline assembly:
 
 Update (Jan 17 2007): oops, there already was a mac-scheme pseudo instruction called `$.asm`.  Look into using that instead of introducing `$inline-asm`.
 
-h2. Add a new macscheme instruction, `$inline-asm`.  
+## Add a new macscheme instruction, `$inline-asm`.  
 
  * In this system, inline assembly sequences would be expressed as parts of a larger sequence of macscheme instructions.  Scheme code would not be able to include inline assembly unless Twobit were extended to produce instances of the new instruction accordingly.
  * See changeset:3789 and changeset:3790
@@ -39,7 +39,7 @@ h2. Add a new macscheme instruction, `$inline-asm`.
   * (this gets dangerous very fast; the code above is relying on the knowledge that `ecx` holds reg1.  For fun, try putting some other registers in there, like `esi` or `esp`...)
 ----
 
-h2. Add a new primop, `larceny-inline-asm`
+## Add a new primop, `larceny-inline-asm`
 
  * This gets tricky, because such a primop really only makes sense as an op that takes an immediate; ie, an `op2imm`, where the imm argument is the assembly to be spliced in.  
    * But the Twobit system is really written (AFAICT) assuming that you start with normal `op2`s and later introduce some `op2imm`s as an optimization... 

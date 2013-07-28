@@ -12,7 +12,7 @@ Ticket #114 has the log of [wiki:PnkFelix]'s work discovering the need to add th
 
 ----
 
-h2. Exceptions
+## Exceptions
 
 There are places where the return addresses are not converted into offsets.
 

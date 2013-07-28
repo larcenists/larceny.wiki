@@ -4,7 +4,7 @@ often abbreviated "MMU" when clear from context (e.g. please avoid confusion wit
 
 On the `incrsumz` branch of development, Larceny has command line options that track MMU related information.
 
-h2. Minimum Mutator Utilization (MMU) gathering, dumping, and interpreting
+## Minimum Mutator Utilization (MMU) gathering, dumping, and interpreting
 
 The command line option to turn on the internal log to gather MMU data is:
  * `-mmusize` _n_ : If _n_ is non-negative, turns on MMU statistics gathering; for _n_=0, uses a built-in default size for the internal MMU event log; otherwise uses _n_ as event log size.
@@ -36,7 +36,7 @@ larceny.heap, built on Thu Feb 12 23:53:35 EST 2009
 
   Of course, one may want to access the gathered MMU data.  The MMU data is kept in internal collector statistics structures; it is not currently exposed to the Scheme side of Larceny.  To see the data printed to the console output (in an s-exp format), use the zero-arity `stats-dump-stdout` procedure.  (One can also use a `(stats-dump-on `_filename_`)` invocation to make the collector dump the statistics to a file, but that dumping occurs after _every_ collection, which you may not care about for the MMU data, since one usually only reports the MMU at the end of the program run.)
 
-h2. Format for MMU data : the "simple" version
+## Format for MMU data : the "simple" version
 
 Here is a Scheme expression you can run from the Larceny REPL (when built from the `incrsumz` branch that will print out the MMU data in a somewhat nice manner.  Warning: this expression performs file IO -- in particular, it will overwrite the file `/tmp/stats-log`.
 
@@ -107,7 +107,7 @@ Elapsed summarization time: 0 (CPU: 0 in 0 summarization.)
 
 (A pretty nice MMU; of course this is an invocation of sboyer on relatively small arguments compared to our standard runs.)
 
-h2. Format for MMU data : the detailed version
+## Format for MMU data : the detailed version
 
   The MMU data is printed within the dumped stats output s-exp; each window (of a set of windows hard-coded into the invocation of `create_mmu_log_t` within the source code to [source:branches/pnkfelix/incrsumz/larceny_src/src/Rts/Sys/memmgr.c memmgr.c] has its own entry.
   The data is printed according to the following grammar:

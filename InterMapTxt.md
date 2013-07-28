@@ -1,6 +1,6 @@
 = InterMapTxt =
 
-h2. This is the place for defining InterWiki prefixes
+## This is the place for defining InterWiki prefixes
 
 This page was modelled after the MeatBall:InterMapTxt page.
 In addition, an optional comment is allowed after the mapping.
@@ -28,14 +28,14 @@ so it may be better to use comments for disabling prefixes.
 Also note that InterWiki prefixes are case insensitive.
 
 
-h2. List of Active Prefixes
+## List of Active Prefixes
 
 [[InterWiki]]
 
 
 ----
 
-h2. Prefix Definitions
+## Prefix Definitions
 
 <pre><code>
 PEP     http://www.python.org/peps/pep-$1.html                                       # Python Enhancement Proposal 
