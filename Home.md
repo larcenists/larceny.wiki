@@ -1,18 +1,18 @@
 = The Larceny Project Wiki =
 
-h2. Main Larceny Web Site
+## Main Larceny Web Site
 
 To download executable versions of Larceny, please go to Larceny's main web site:
 [www.larcenists.org](http://www.larcenists.org/).
 
 Larceny's Trac site, which includes the page you are reading, is used by Larceny's developers and by advanced users who want to build the latest version or a customized version of Larceny.  This Trac site is also the right place for any user to report a bug in Larceny.
 
-h2. Bug/Ticket Submissions
+## Bug/Ticket Submissions
 
 If you're here to report a bug, you'll have to log in, because we've been getting too much ticket spam.  [https://t-guest:guest@trac.ccs.neu.edu/trac/larceny/login Log in] with user name "t-guest" and password "guest", and the "New Ticket" button will appear up at the top.  If you're a developer of Larceny, see AddingUsers.
 
 
-h2. Developer Resources
+## Developer Resources
 
 You can
  * [SvnHttpCheckout check out the source code] via anonymous http
@@ -31,21 +31,21 @@ If you are writing code that will go into Larceny, please follow Larceny's Codin
 We also have a user mailing list: [https://lists.ccs.neu.edu/bin/listinfo/larceny-users larceny-users@lists.ccs.neu.edu]
 
 
-h2. Development Plan
+## Development Plan
 
  * FeaturesTodo for the next few releases
  * RationalizingLarceny
 
 ----
  
-h2. Help with Trac
+## Help with Trac
 
  * TracGuide --  Built-in Documentation
  * [The Trac project](http://projects.edgewall.com/trac/) -- Trac Open Source Project
  * [Trac FAQ](http://projects.edgewall.com/trac/wiki/TracFaq) -- Frequently Asked Questions
  * TracSupport --  Trac Support
 
-h2. Help with Subversion
+## Help with Subversion
  * SvnBranchThenMerge
  * Vendor branches: http://svnbook.red-bean.com/en/1.0/ch07s04.html
 
