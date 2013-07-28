@@ -17,19 +17,19 @@ syntax that would have made cross-compilation more difficult.
 
 BTW, we really need a more complete set of operations on bytevectors.
 
-h3. `Asm/Sparc/peepopt.sch`
+### `Asm/Sparc/peepopt.sch`
 
 Add peephole optimizations here.  (Optional, not yet done.)
 
-h3. `Compiler/sparc.imp.sch`
+### `Compiler/sparc.imp.sch`
 
 `string-ref` should be added to `$immediate-primops$`.
 
-h3. `Compiler/sparc.imp2.sch`
+### `Compiler/sparc.imp2.sch`
 
 The `rep:ustring` representation should be added, and new entries should be added to several of the tables.  This is all optional, however.  (It appears that the regular string operations haven't been added to some of those tables!)
 
-h3. `Compiler/common.imp.sch`
+### `Compiler/common.imp.sch`
 
 *Done*.  All but `ustring?` have been added to the syntax definition for name:CALL.
 

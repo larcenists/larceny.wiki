@@ -68,7 +68,7 @@ The script will do the following:
 </code></pre>
    * Will pointed out to PnkFelix today (August 5th 2008) that on Win32, we have *never* distributed compiled fasl files in `lib/Standard`.  Felix did not expect that but is not surprised.  Felix does think that this should be fixed; perhaps in time for 0.97; programmers using native Larceny should be able to expect `lib/Standard/file-system` to work, even if they do *not* have a C compiler installed.
 
-h3. Common Larceny Notes
+### Common Larceny Notes
 
 Larceny.fasl depends on several source files at load time:
  * `src/Build/nbuild-param.sch`

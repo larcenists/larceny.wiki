@@ -64,7 +64,7 @@ the size of the A-normal form is greater than 40000.  That threshold
 was determined empirically, and may be too low now that we are imposing
 a separate threshold on the number of available expressions.
 
-h3. IAssassin
+### IAssassin
 
 On a 2.4 GHz Intel Core	2 Duo:
 <pre><code>
@@ -113,7 +113,7 @@ LOC   (ANF) pass0 pass1 pass2 pass3 pass4  assembly    cpu  elapsed   MB
 
 ## Investigation
 
-h3. Minor Progress
+### Minor Progress
 
 All measurements in this section are for a 2.4 GHz MacBook Pro and
 IAssassin.
@@ -182,7 +182,7 @@ LOC   (ANF)        v0.963    without
 65536 (>40000)	 300642      105995
 </code></pre>
 
-h3. The SPARC assembler is okay on `base.sls`
+### The SPARC assembler is okay on `base.sls`
 
 On a 1.5 GHz Ultrasparc, compiling PLT Scheme's R6RS test libraries:
 <pre><code>
@@ -209,7 +209,7 @@ Conclusion: The machine-independent part of the assembler is probably fast enoug
 
 Another possibility, suggested by PnkFelix, is that one of the SRFIs being required by Sassy might be redefining some standard procedure in some way that has a drastic effect upon performance.  At the very least, we should make sure all of those SRFIs run as fast as possible because Sassy uses them.
 
-h3. Why is the SPARC assembler quadratic for large synthetic benchmarks?
+### Why is the SPARC assembler quadratic for large synthetic benchmarks?
 
 For `(time-twobit 65536)`, the IAssassin assembler generates 2 code segments, 2 constants, 65536 labels, and 0 fixups.
 
@@ -223,7 +223,7 @@ An hour later: so much for jumping to conclusions.  After hacking a more conveni
 PnkFelix's profiler, it looks like `(time-twobit 65536)` is spending about 93% of its time in
 `find-label` within `make-asm-label`.  That should be straightforward to fix.
 
-h3. Using a hashtable for labels
+### Using a hashtable for labels
 
 After changing `Asm/Shared/pass5p1.sch` to use hashtables for labels, `(time-twobit 65536)` runs
 in 20 seconds on the SPARC, down from 275 in v0.963.  Compiling the libraries of PLT Scheme's R6RS
@@ -314,7 +314,7 @@ Profiling during compilation of the R6RS test program gave these results:
 [...]
 </code></pre>
 
-h3. Improving Larceny's implementations of SRFI 1 and SRFI 69
+### Improving Larceny's implementations of SRFI 1 and SRFI 69
 
 Undoing some of the performance damage done by the reference 
 implementation for SRFI 1 reduced the time for 
@@ -456,7 +456,7 @@ test program by about 25%, from 150 cpu seconds to 112.  As described below,
 there's another factor of 2 to be gained.
 
 
-h3. Why ERR5RS/R6RS library code is compiled twice
+### Why ERR5RS/R6RS library code is compiled twice
 
 Andre van Tonder's implementation of the R6RS library/macro system calls `eval`
 on the expansion of each library definition that is read during evaluation or
@@ -479,7 +479,7 @@ the way van Tonder's code is currently written.
 Adding a cache to normal hashtables seems to have improved IAssassin
 compile times by one to two percent.
 
-h3. Progress to date
+### Progress to date
 
 
 Total CPU time to compile (without executing) some benchmarks:
@@ -569,7 +569,7 @@ be fixed.  At worst, we can compile R6RS programs to a temporary
 file before executing them.
 
 
-h3. Some notes on object distributions
+### Some notes on object distributions
 
 PnkFelix reduced the R6RS `(tests r6rs base)` library that seems to 
 cause significant assembly overhead to a R5RS-compatible input
@@ -627,7 +627,7 @@ Note that there are about 1.2 million sassy-symbol objects, and about 3.8 millio
 
 As for WHY there are so many sassy-symbol objects being generated, you can see a description for one reason why this was (accidentally) happening in the log message for changeset:5722, which corrects the problem by generating code segments that export fewer labels (and thus do not need to have corresponding sassy-symbol objects nor entries in Sassy's hashtable for such objects).
 
-h3. Quadratic behavior during code generation
+### Quadratic behavior during code generation
 
 When the size of `trigtest.sps` increased from about 4700 tests to about 20000,
 and all 20000 tests were put into a single library instead of splitting the 4700

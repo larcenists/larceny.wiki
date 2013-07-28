@@ -21,49 +21,49 @@ standard.  It is meant to warn our users that
  * we advocate removal or revision of the deprecated feature in the next revision of the relevant standard, and
  * we think there is or will be a growing consensus within the R6RS community that the feature should be removed or its specification changed in the next major revision of the R6RS.
 
-h3. `identifier-syntax`
+### `identifier-syntax`
 
 Historically, Scheme expressions that look like identifiers have no side effects.  Some macros rely on this invariant.  Using `identifier-syntax` to break that invariant is universally condemned.  If you use `identifier-syntax`, please maintain the invariant.
 
-h3. `char-titlecase`, `char-foldcase`
+### `char-titlecase`, `char-foldcase`
 
 Although Unicode defines locale-independent case conversions for characters, it usually makes more sense to perform case conversions on strings.
 
-h3. `endianness`, `eol-style`, `error-handling-mode`
+### `endianness`, `eol-style`, `error-handling-mode`
 
 In Larceny, all three of these syntaxes are equivalent to the `quote` syntax but are less efficient (because uses of deprecated features generate a warning).  Use `quote` instead.
 
-h3. `utf16->string`, `utf32->string`
+### `utf16->string`, `utf32->string`
 
 The R6RS specifications of these procedures require two or three arguments, which was an error introduced into the R5.95RS draft by some editor who misinterpreted John Cowan's response of 27 May 2007 to an ambiguous question posed by Mike Sperber.  Larceny corrects this error by allowing these procedures to accept a single argument, as in the R5.93RS and R5.94RS drafts, in which case these procedures behave as though their second argument were the symbol `big`.  (As specified by the R6RS, the only way for a programmer to obtain the official Unicode semantics for the UTF-16 and UTF-32 encoding forms is to specify `big` as an explicit second argument, which requires more knowledge of both Unicode and the R6RS than the average Scheme programmer possesses.)
 
-h3. `buffer-mode`, `buffer-mode?`
+### `buffer-mode`, `buffer-mode?`
 
 The R6RS forbids `buffer-mode` and `buffer-mode?` to recognize Larceny's `datum` mode, which is the buffer mode recommended for interactive output ports.  This is likely to be an error in the R6RS, but repairing this error would make `buffer-mode` equivalent to `quote` (but less efficient) and `buffer-mode?` equivalent to `symbol?` (but less efficient), so these features would still be deprecated.  Use `quote` instead of `buffer-mode`.  (There is no conceivable use for `buffer-mode?` anyway, so warning against its use would be redundant.)
 
-h3. `make-record-constructor-descriptor`
+### `make-record-constructor-descriptor`
 
 This procedure complicates the usual cases without simplifying the unusual cases enough to justify its existence.  Unfortunately, the R6RS provides no way to create a record without using this procedure.  We recommend that all programmers use the ERR5RS record system, which will be described by a SRFI, instead of the R6RS record system.  (In Larceny, ERR5RS records are the same as R6RS records, and ERR5RS record-type descriptors are the same as R6RS record-type descriptors, but the ERR5RS API is superior.)
 
-h3. syntactic record layer
+### syntactic record layer
 
 Poor design of the record layers was mentioned by 10 of the 35 electors (out of 102) who voted against ratification of the R6RS.  See [for further discussion of this.  We recommend that all programmers use the ERR5RS record system, which will be described by a SRFI, instead of the R6RS record system.  (In Larceny, ERR5RS records are the same as R6RS records, and ERR5RS record-type descriptors are the same as R6RS record-type descriptors, but the ERR5RS API is superior.)
 
 If you feel compelled to use an R6RS API, use the procedural layer, which has fewer problems than the R6RS syntactic layer.  Do not be fooled by the R6RS's misleading assertions that the syntactic layer is more efficient than the procedural layer; those assertions are not true in well-engineered implementations such as Larceny.
 
-h3. opaque conditions
+### opaque conditions
 
 The R6RS allows condition types to be opaque, but Larceny will not recognize instances of opaque condition types as conditions.  They are, after all, supposed to be opaque.
 
-h3. `standard-input-port`, `standard-output-port`, `standard-error-port`
+### `standard-input-port`, `standard-output-port`, `standard-error-port`
 
 These procedures aren't really deprecated, but their names are misleading and their specifications vague.  From their names, many programmers are likely to assume these procedures have something to do with the redirectable standard streams known to C programmers as `stdin`, `stdout`, and `stderr`.  *Not so.*  The R6RS says nothing about redirection, and requires these procedures to create *_fresh binary*_ ports.  In Larceny, as in most implementations of Scheme, the redirectable standard streams correspond to the *_textual*_ ports that are returned (but not created) by the `current-input-port`, `current-output-port`, and `current-error-port` procedures.
 
-h3. `with-input-from-file`, `with-output-to-file`
+### `with-input-from-file`, `with-output-to-file`
 
 These procedures implement a paradigm that breaks down in multithreaded programs.
 
-h3. `open-string-output-port`, `open-bytevector-output-port`
+### `open-string-output-port`, `open-bytevector-output-port`
 
 These poorly designed procedures do not interoperate conveniently with `call-with-port`.  Use the following procedures instead:
 <pre><code>
@@ -77,7 +77,7 @@ open-input/output-bytevector
 </code></pre>
 The first three procedures above are specified by SRFI 6, and the next three are analogous.  The `get-output-bytevector` and `reset-output-bytevector` procedures also work on the input/output ports created by `open-input/output-bytevector`.
 
-h3. `set-port-position!` on textual output ports
+### `set-port-position!` on textual output ports
 
 The R6RS semantics for `set-port-position!` models the Posix semantics, which is well-defined only
 for binary i/o and for textual i/o in which each character is represented by a single byte.
@@ -100,7 +100,7 @@ and decoding errors may result when the trashed output is later used for input.
 An analogous problem occurs with combined input/output textual ports that use variable-length encodings.
 
 
-h3. custom ports
+### custom ports
 
 Custom ports are not deprecated per se, but certain aspects of the R6RS API for custom ports are deprecated for the specific reasons described below.
 
@@ -114,11 +114,11 @@ h4. custom input/output ports
 
 Custom input/output ports cannot work reliably in general, because all ports support lookahead buffering (for procedures such as `lookahead-u8`,  `lookahead-char`, and `port-eof?`) but there is no portable way for the i/o system to tell a custom port to correct for a lookahead byte or character when switching from input to output.  Larceny requires custom input/output ports to support `set-port-position!` by providing a custom procedure that accepts accurate positions (in bytes for binary ports, in characters for textual ports).  Larceny then calls `set-port-position!` on the custom input/output ports when a switch from input to output requires adjustment for lookahead.
 
-h3. textual input/output ports
+### textual input/output ports
 
 Textual input/output ports whose transcoders do not use fixed-width encodings or use end-of-line styles other than `none` have problematic and/or partially undefined semantics at the boundaries between previous content and
 newly written content.  See the discussion of `set-port-position!`.
 
-h3. `get-bytevector-some`
+### `get-bytevector-some`
 
 The R6RS semantics of this procedure is unclear; apparently it is required to return a bytevector consisting of the smallest possible nonzero number of bytes that can be read from the port, unless an end of file is reached before any bytes can be read.  This procedure is extremely inefficient, and we cannot imagine a problem for which it would be part of a reasonable solution.

@@ -85,7 +85,7 @@ The figures above show that Twobit's global optimizations take a lot of time.  H
               (lambda (x) (assemble (compile x)))))
 </code></pre>
 
-h3. Individual Phases in v0.96
+### Individual Phases in v0.96
 
 Here are timings in milliseconds for individual phases in v0.96:
 <pre><code>
