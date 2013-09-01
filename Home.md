@@ -3,12 +3,11 @@
 To download executable versions of Larceny, please go to Larceny's main web site:
 [www.larcenists.org](http://www.larcenists.org/).
 
-Larceny's Github site, which includes the page you are reading, is used by Larceny's developers and by advanced users who want to build the latest version or a customized version of Larceny.  This site can be used to file bugs against Larceny.
+Larceny's Github site, which includes the page you are reading, is used by Larceny's developers and by advanced users who want to build the latest version or a customized version of Larceny.  This site can be used to file bugs against Larceny (we are currently in the process of migrating from the old Trac site hosted at NEU CCIS, but hopefully all issues will end up here eventually).
 
 ## Bug/Ticket Submissions
 
-If you're here to report a bug, you'll have to log in, because we've been getting too much ticket spam.  [https://t-guest:guest@trac.ccs.neu.edu/trac/larceny/login Log in] with user name "t-guest" and password "guest", and the "New Ticket" button will appear up at the top.  If you're a developer of Larceny, see AddingUsers.
-
+If you're here to report a bug, ... (TBD: Felix has not yet determined what the current/default settings are for issue-filing privleges in the github repository.  Felix is guessing that anyone can file issues but has not yet confirmed this.)
 
 ## Developer Resources
 
