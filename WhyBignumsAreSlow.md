@@ -64,4 +64,4 @@ These numbers show that:
 The easiest and most generally applicable improvements would come from bypassing C
 and using more 16-bit operations.
 
-See WhyMillicodeIsSlow.
+See [WhyMillicodeIsSlow](WhyMillicodeIsSlow).
