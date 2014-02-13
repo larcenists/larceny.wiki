@@ -32,7 +32,7 @@ See WhyBignumsAreSlow.
 The main difference between the SPARC and IAssassin millicode is that `scheme_start`
 is implemented by rather simple assembly language on the SPARC, but by a `setjmp` on
 IAssassin and all other systems; see `src/Rts/Sparc/glue.s` and `src/Rts/IAssassin/i386-driver.c`.
- * Felix notes that `scheme_start` is also doing some dumb things, like the problem documented in Ticket #611
+ * Felix notes that `scheme_start` is also doing some dumb things, like the problem documented in Ticket [#611](../issue/661)
 
 SPARC millicode calls Scheme directly without going through C; see `internal_scheme_call`
 in `glue.s`.  IAssassin and PetitLarceny systems go through C and perform a `longjmp`;
