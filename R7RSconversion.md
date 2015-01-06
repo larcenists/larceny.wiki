@@ -1,7 +1,7 @@
 This preliminary list is based upon the language changes noted on pages 77-79 of the ninth draft R7RS.
 
 
-h1. Incompatibilities with R5RS
+# Incompatibilities with R5RS
 
 Larceny's case sensitivity, as implemented to support R6RS, appears to be compatible with the draft R7RS, except `#!fold-case` and `#!no-fold-case` are treated as comments.
 
@@ -12,7 +12,7 @@ The underscore wildcard for `syntax-rules` was implemented for R6RS, as were the
 The remaining incompatibilities omit R5RS features Larceny will retain for backward compatibility or has already dropped (`transcript-on` and `transcript-off`).
 
 
-h1. Other language changes since R5RS
+# Other language changes since R5RS
 
 ## R7RS libraries
 
@@ -211,7 +211,7 @@ Could be a problem.
 Redefinition of procedures (but not syntax keywords) has retroactive effect.  Should be routine.
 
 
-h1. Incompatibilities with R6RS
+# Incompatibilities with R6RS
 
 ## Library syntax is different
 ## `include`, `include-ci`, `include-library-declarations`, `cond-expand`
@@ -274,7 +274,7 @@ Okay.
 
 Major issues:
 
-h1. Interoperability between R6RS and R7RS
+# Interoperability between R6RS and R7RS
 
 ## Lexical syntax
 
