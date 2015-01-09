@@ -1,26 +1,5 @@
 # [[R7RS conversion|R7RSconversion]]
 
-## look into these as time permits
- * [[FfiTodo]]
- * [[LibrariesTodo]]
- * [[InlineNativeAssemblyInMacscheme]]
- * anything left over from [[R6RS conversion|R6RSconversion]]
- * [[SaneMacrosTodo]]
- * [[ModuleSystemTodo]]
- * alternative representations for strings
- * reader customization
- * Left over from v0.92 and v0.93 (possibly done by now):
-   * [[RationalizeHeapsTodo]]
-   * [[SassyTodo]]
-   * [[SassyBackendTodo]]
-   * [[PerformanceTodo]]
- * [[TopLevel]]
- * [[SemanticsConversion]]
- * [[RepresentationInference]]
- * [[GreatPrimOpCleanUp]]
- * [[TwobitCompilerTodo]]
- * [[DeveloperManualTodo]]
-
 ## v0.99
  * [[R7RS conversion|R7RSconversion]]
  * SRFI 100 and above
@@ -48,6 +27,8 @@
  * [[WhyTwobitIsSlow]]
  * [[ArithmeticConversion]]
 
+# Lower priorities
+
 ## CommonLarcenyTodo
 
 ## Educational Support
@@ -57,3 +38,24 @@
 
 ## Felix's research
  * [[GarbageFirstTodo]]
+
+## look into these as time permits
+ * [[FfiTodo]]
+ * [[LibrariesTodo]]
+ * [[InlineNativeAssemblyInMacscheme]]
+ * anything left over from [[R6RS conversion|R6RSconversion]]
+ * [[SaneMacrosTodo]]
+ * [[ModuleSystemTodo]]
+ * alternative representations for strings
+ * reader customization
+ * Left over from v0.92 and v0.93 (possibly done by now):
+   * [[RationalizeHeapsTodo]]
+   * [[SassyTodo]]
+   * [[SassyBackendTodo]]
+   * [[PerformanceTodo]]
+ * [[TopLevel]]
+ * [[SemanticsConversion]]
+ * [[RepresentationInference]]
+ * [[GreatPrimOpCleanUp]]
+ * [[TwobitCompilerTodo]]
+ * [[DeveloperManualTodo]]
