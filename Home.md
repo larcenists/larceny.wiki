@@ -12,10 +12,10 @@ If you're here to report a bug, ... (TBD: Felix has not yet determined what the 
 ## Developer Resources
 
 You can
- * check out the source code via git (GitHttpCheckout, to be written)
- * browse the [source code](tree)
- * browse the [revision log](commits).
-More general instructions on accessing the repository are at GitCheckout.
+ * check out the source code via git ([[GitCheckout]], to be written)
+ * browse the [source code](https://github.com/larcenists/larceny)
+ * browse the [revision log](https://github.com/larcenists/larceny/commits/master).
+More general instructions on accessing the repository are at [[GitCheckout]].
 
 Larceny is built and tested nightly on several machines.  You can view the raw [summary log files](http://larceny.ccs.neu.edu/nightly/) for the previous night's build.  ([CDash](http://larceny.ccs.neu.edu/dart/index.php?project=Larceny) used to provide a much better view, with history, but we need to move that system to new host hardware (see also [[MoreAboutCdash]]).)   Currently we still have to do some [[ReleasePackaging]] manually before a release, but we hope to integrate that into the autobuild process eventually.
 
