@@ -1,4 +1,4 @@
-== [[R7RS conversion|R7RSconversion]] ==
+# [[R7RS conversion|R7RSconversion]]
 
 ## look into these as time permits
  * [[FfiTodo]]
@@ -7,8 +7,6 @@
  * anything left over from [[R6RS conversion|R6RSconversion]]
  * [[SaneMacrosTodo]]
  * [[ModuleSystemTodo]]
-
-## v0.99
  * alternative representations for strings
  * reader customization
  * Left over from v0.92 and v0.93 (possibly done by now):
@@ -16,14 +14,29 @@
    * [[SassyTodo]]
    * [[SassyBackendTodo]]
    * [[PerformanceTodo]]
-
-## v0.98
  * [[TopLevel]]
  * [[SemanticsConversion]]
  * [[RepresentationInference]]
  * [[GreatPrimOpCleanUp]]
  * [[TwobitCompilerTodo]]
  * [[DeveloperManualTodo]]
+
+## v0.99
+ * [[R7RS conversion|R7RSconversion]]
+ * SRFI 100 and above
+
+## v0.98
+ * first steps toward [[R7RS conversion|R7RSconversion]]
+   * lexical syntax
+   * <code>define-library</code>
+   * new procedures
+   * revised semantics for old procedures
+ * some important new SRFIs
+   * SRFI 112
+   * SRFI 113
+   * SRFI 114
+ * preliminary version of regional garbage collector
+   * rewrite hash tables to eliminate long vectors
 
 ## v0.97
  * [[CommonLarcenyTodo]]
