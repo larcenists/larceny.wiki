@@ -1,4 +1,4 @@
-This preliminary list is based upon the language changes noted on pages 77-79 of the ninth draft R7RS.
+This preliminary list is based upon the language changes noted on pages 77-80 of the [R7RS small](http://trac.sacrideo.us/wg/raw-attachment/wiki/WikiStart/r7rs.pdf) standard and [errata](http://trac.sacrideo.us/wg/wiki/R7RSSmallErrata).
 
 
 # Incompatibilities with R5RS
@@ -18,21 +18,33 @@ The remaining incompatibilities omit R5RS features Larceny will retain for backw
 
 R7RS libraries will be implemented on top of Larceny's support for R6RS libraries, and Larceny's ERR5RS mode will be replaced by an R7RS-compatible top level.  This is the biggest and most important item, but the lexical syntax should be updated first.
 
+## New syntaxes: `include`, `include-ci`, `cond-expand`
+
+Required only in R7RS mode.
+
 ## Exceptions
 
-R7RS exceptions are mostly compatible with Larceny's R6RS-compatible exceptions, but the `error` procedure is different.
+R7RS exceptions are mostly compatible with Larceny's R6RS-compatible exceptions, but the `error` procedure is different.  Some R7RS predicates were added to distinguish different kinds of exceptions.
 
 ## SRFI 9 records
 
 Unless the R7RS is somehow different from SRFI 9, this is trivial.
+
+## Parameter objects
+
+R7RS parameter objects are unlikely to be fully compatible with Larceny's existing parameter objects.
+
+## Promises
+
+[SRFI 45](http://srfi.schemers.org/srfi-45/) enhancements were added.
 
 ## Bytevectors
 
 The lexical syntax is different, and most of the procedures have different names.  At least one procedure has the same name but takes its arguments in a different order.
 
 ## Vectors
-## `read-line`
-## `flush-output-port`
+## New procedure: `read-line`
+## New procedure: `flush-output-port`
 
 If these are compatible with the R6RS, then Larceny has nothing more to do here.
 
@@ -42,7 +54,7 @@ R7RS ports aren't the same as R6RS ports, thank goodness, but Will doesn't yet k
 
 Watch out for "an error that satisfies `file-error?` is signalled".
 
-Whether textual and binary ports are disjoint is implementation-dependent.  In Larceny, they'll be disjoint (for interoperability with R6RS).
+Whether textual and binary ports are disjoint is implementation-dependent.  In Larceny, they'll be disjoint (for interoperability with R6RS) but some textual operations might be allowed on binary ports.
 
 The new `open-binary-input-file` procedure conflicts with Larceny's existing procedure of the same name, because Larceny's procedure returns a textual port.  In `stdio.sch`, the definition of that procedure and five others is preceded by a FIXME comment that says those six procedures should go away as soon as possible.
 
@@ -53,7 +65,7 @@ New procedures: `open-binary-input-file`, `read-u8`, `peek-u8`, `u8-ready?`, `re
 
 With luck, these will be mostly compatible with Larceny's existing string and bytevector ports.
 
-## `write` and `write-simple`
+## New and revised procedures: `write`, `write-simple`, and `write-shared`
 
 The R7RS `write` procedure will write R7RS-specific syntax.  Interoperability with R6RS-specific syntax is likely to pose a problem.
 
@@ -67,7 +79,7 @@ Syntax definitions are allowed wherever variable definitions are allowed, but th
 
 ## `syntax-rules` ellipsis
 
-Already provided.
+Already provided (I think).
 
 ## `syntax-error`
 
@@ -93,21 +105,21 @@ In its own library.
 
 Already provided.
 
-## `eq?` and `eqv?` on procedures
-
-Likely to change in final draft of R7RS.
-
 ## `eqv?` on numbers
 
-As in R6RS _except_ for NaNs.
+As in R6RS.
 
-## `boolean=?` and `symbol=?`
+## `eq?` and `eqv?` on procedures
+
+Better than the R6RS: On procedure arguments, `eqv?` may return true even when `eq?` returns false.
+
+## New procedures: `boolean=?` and `symbol=?`
 
 Already provided.
 
 ## NaNs
 
-Already provided, but the behavior of `eqv?` is probably different.
+Already provided.
 
 ## `log` takes a second argument
 
@@ -121,21 +133,16 @@ Incompatible with R6RS.
 
 Routine.
 
-## `finite?`, `infinite?`, `nan?`, `exact-integer?`, `square`, `exact-integer-sqrt`
+## New procedures: `finite?`, `infinite?`, `nan?`, `exact-integer?`, `square`, `exact-integer-sqrt`
 
 Already provided except for `exact-integer?` and `square`.
 
 ## `-` and `/` take one or more arguments
+## Character and string comparison predicates take two or more arguments
 
 Already provided.
 
-FIXME: error in ninth draft of R7RS, list of changes.
-
-## `make-list`, `list-copy`, `list-set!`
-## `string-map`, `string-for-each`, `string->vector`
-## `vector-append`, `vector-copy`
-## `vector-map`, `vector-for-each`, `vector->string`
-## `vector-copy!`, `string-copy`
+## New procedures: `make-list`, `list-copy`, `list-set!`, `string-map`, `string-for-each`, `string->vector`, `vector-append`, `vector-copy`, `vector-map`, `vector-for-each`, `vector->string`, `vector-copy!`, `string-copy`
 
 Already provided or routine, but some are incompatible with R6RS procedures.
 
@@ -156,6 +163,9 @@ Probably routine or already provided, but the `digit-value` procedure must be ad
 Already provided.
 
 ## Lexical syntax for data with shared structure
+
+Straightforward.
+
 ## New lexical syntaxes for strings and symbols
 
 The big problem here is interoperability with R6RS.
@@ -167,22 +177,21 @@ Syntactic differences between R6RS and R7RS:
  * R7RS doesn't support #', #`, #, #,@ .
  * R6RS doesn't treat vertical line as a delimiter, but R7RS does.
  * R6RS treats # and square brackets as delimiters, but R7RS doesn't.
- * R7RS says intraline whitespace is a <space or tab>, but doesn't define <space or tab>.
+ * R7RS says intraline whitespace is a `<space or tab>`, but doesn't define `<space or tab>`.
  * R6RS says any Zs, Zl, or Zp counts as whitespace.
- * R6RS allows <next line>, <carriage return> <next line>, and <line separator> as a <line ending>.
- * R7RS allows only three line endings, but meaning of <newline> isn't specified.
+ * R6RS allows `<next line>`, `<carriage return> <next line>`, and `<line separator>` as a `<line ending>`.
+ * R7RS allows only three line endings, but meaning of `<newline>` isn't specified.
  * R6RS comments include #!r6rs.
  * R7RS allows `#!fold-case` and `#!no-fold-case` directives, which must be followed by a delimiter or end of file.
- * R7RS identifiers can be of the form <vertical line> <symbol element>* <vertical line>.
+ * R7RS identifiers can be of the form `<vertical line> <symbol element>* <vertical line>`.
  * R7RS identifiers _may_ include U+200C and U+200D.
  * R7RS allows identifiers with inline hex escapes only if the identifier is enclosed within vertical lines.
  * R7RS allows many peculiar identifiers that R6RS does not allow.
  * R6RS strings may contain the \v or \f mnemonic escapes.
- * R6RS allows <mantissa width> to follow <decimal R> in <ureal R>.
+ * R6RS allows `<mantissa width>` to follow `<decimal R>` in `<ureal R>`.
  * R6RS allows #', #`, #, #,@ abbreviations.
- * R7RS allows # <uinteger 10> = <datum> and # <uinteger 10> # syntaxes.
-
-FIXME: error in ninth draft of R7RS, still shows exponent markers s, f, d, l.
+ * R7RS allows `# <uinteger 10> = <datum>` and `# <uinteger 10> #` syntaxes.
+ * R7RS allows `@` as a `<special initial>` (see erratum 7).
 
 ## `file-exists?` and `delete-file`
 
@@ -206,14 +215,25 @@ Should be routine, but may conflict with R6RS.
 
 Could be a problem.
 
+## New procedure: `call/cc`
+
+Already provided.
+
 ## REPL syntax
 
 Redefinition of procedures (but not syntax keywords) has retroactive effect.  Should be routine.
+
+## Formal semantics for `dynamic-wind`
+
+Okay.
 
 
 # Incompatibilities with R6RS
 
 ## Library syntax is different
+
+Should be routine.
+
 ## `include`, `include-ci`, `include-library-declarations`, `cond-expand`
 
 Should be routine.
@@ -226,6 +246,10 @@ As with SRFI libraries, conflicts with R6RS names are likely.
 
 Okay.
 
+## Internal syntax definitions
+
+Allowed but with more restrictions than in R6RS.
+
 ## No condition types
 
 Might as well continue to use R6RS condition system.
@@ -236,7 +260,9 @@ Reduces pressure to update Larceny's support for Unicode.
 
 ## Full numeric tower is optional
 
-R6RS procedures absent from R7RS: `real-valued?`, `rational-valued?`, `integer-valued?`, `div`, `mod`, `div-and-mod`, `div0`, `mod0`, `div0-and-mod0`.
+Procedures whose semantics differs between R6RS and R7RS: `real?`, `rational?`, `integer?`.  (The R6RS semantics is available in R7RS via `real-valued?`, `rational-valued?`, and `integer-valued?`.)  This could be a problem.
+
+R6RS procedures absent from R7RS: `div`, `mod`, `div-and-mod`, `div0`, `mod0`, `div0-and-mod0`.
 
 ## Non-final expressions in body may return multiple values
 
