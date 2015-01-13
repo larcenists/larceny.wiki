@@ -91,7 +91,7 @@ The following parameters were added in v0.94, and control the indicated features
  * allow some nonstandard peculiar identifiers (`-- -1+ 1+ 1-`)
  * allow leading `.` or `@` or `+:` or `-:` in symbols
  * allow backslashes in strings before characters that don't have to be escaped
- * allow vertical bar as a <subsequent> in symbols (used in FASL files)
+ * allow vertical bar as a `<subsequent>` in symbols (used in FASL files)
  * allow `#^B #^C #^F #^P #^G` randomness (used in FASL files)
  * *Note: all of these extensions are deprecated*
 
