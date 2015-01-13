@@ -1,4 +1,4 @@
-= R6RS-compatible Execution =
+# R6RS-compatible Execution
 
 ## How to Execute R6RS Programs
 
@@ -88,3 +88,5 @@ The R6RS forbids interactive read/eval/print loops.  Larceny's ERR5RS read/eval/
 mode that is otherwise largely compatible with both the R6RS and the IEEE/ANSI/R5RS standards.
 Larceny's ERR5RS mode supports development of both ERR5RS/R6RS and IEEE/ANSI/R5RS libraries and programs,
 and allows them to interoperate.
+
+Now that the R7RS (small) standard has been approved, we will be changing Larceny to support R6RS libraries in R7RS mode while continuing to provide a deprecated mode for running R6RS top-level programs.
