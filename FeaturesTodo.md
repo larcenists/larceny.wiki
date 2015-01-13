@@ -6,7 +6,7 @@
 
 ## v0.98
  * first steps toward [[R7RS conversion|R7RSconversion]]
-   * lexical syntax
+   * [[lexical syntax|LexicalConversion]]
    * <code>define-library</code>
    * new procedures
    * revised semantics for old procedures
