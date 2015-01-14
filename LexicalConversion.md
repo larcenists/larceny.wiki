@@ -151,8 +151,10 @@ The R7RS describes a language that extends the R5RS in several important ways.  
  * the R6RS forbids mnemonic escapes within identifiers
  * the list of mnemonic escapes allowed within strings (e.g. `\v`)is different
  * the list of mnemonic characters (e.g. `#\vtab`) is different
+ * the external syntax of bytevectors is different
+ * the R6RS forbids the R7RS and SRFI-38 notation for shared/circular structures
 
-The R7RS allows implementations to support extensions to the R7RS syntax.  In modes other than R6RS, Larceny's default lexical syntax allows both R7RS and R6RS syntax.
+The R7RS allows implementations to support extensions to the R7RS syntax.  In modes other than R6RS, Larceny normally recognizes both R7RS and R6RS lexical syntax.
 
 When writing to a textual output port:
  * if the port allows R7RS lexical syntax, then Larceny uses R7RS lexical syntax
