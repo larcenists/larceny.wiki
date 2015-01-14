@@ -114,6 +114,7 @@ These parameters determine the lexical syntax associated with newly created text
 
 ### `read-square-bracket-as-paren`
  * if true: allow square brackets even if R6RS lexical extensions are not otherwise allowed
+ * if false: allow square brackets only if R6RS lexical extensions are allowed
 
 ### `recognize-keywords?`
  * if true: treat colon keywords specially (e.g. `:foo`)
@@ -124,7 +125,39 @@ These parameters determine the lexical syntax associated with newly created text
 
 # R7RS Lexical Syntax
 
-FIXME
+The R7RS describes a language that extends the R5RS in several important ways.  Some of those extensions are taken from or compatible with the R6RS, while others are not.
+
+### Known incompatibilities between R5RS and R7RS lexical syntax
+
+* case sensitivity
+* R7RS does not mandate support for the `#` digit in numeric literals
+* R7RS does not mandate support for exponent markers other than `e`
+
+### Important extensions provided by the R7RS lexical syntax
+
+ * the `#!fold-case` and `#!no-fold-case` flags offer control over case-sensitivity
+ * identifiers can include the `@` character
+ * identifiers can begin and end with vertical bars, allowing unusual characters to be specified by mnemonic or hexadecimal escape sequences
+ * those mnemonic and hexadecimal escape sequences can also be used within string literals
+ * external representations for inexact infinities and NaNs (e.g. `-inf.0`, `+nan.0`)
+ * external representations for bytevectors (e.g. `#u8(105 226 153 165 206 187 97 114 99 101 110 121)`)
+ * external representations for shared or circular structures
+
+### Known incompatibilities between R6RS and R7RS lexical syntax
+
+ * `#` is a delimiter in R6RS but not in R7RS
+ * the R6RS does not allow identifiers to be surrounded by vertical bars
+ * the R7RS does not allow hexadecimal escapes within identifiers that are not surrounded by vertical bars (but allowing them would be a legitimate extension)
+ * the R6RS forbids mnemonic escapes within identifiers
+ * the list of mnemonic escapes allowed within strings (e.g. `\v`)is different
+ * the list of mnemonic characters (e.g. `#\vtab`) is different
+
+The R7RS allows implementations to support extensions to the R7RS syntax.  In modes other than R6RS, Larceny's default lexical syntax allows both R7RS and R6RS syntax.
+
+When writing to a textual output port:
+ * if the port allows R7RS lexical syntax, then Larceny uses R7RS lexical syntax
+ * if the port does not allow R7RS syntax but allows R6RS syntax, then Larceny uses R6RS syntax
+ * if the port allows neither R7RS nor R6RS syntax, then Larceny uses R5RS syntax when possible and R7RS syntax with Larceny's traditional extensions when necessary (e.g. for bytevectors, circular structures, and identifiers that contain non-R5RS characters)
 
 ----
 
