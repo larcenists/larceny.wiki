@@ -31,6 +31,7 @@ We need scripts for
     * trigtests
   * copying build/test/benchmark log files to the file server
     * log files are:
+      * `git.log`
       * `build.log`
       * `buildR7RS.log`
       * `basic.log`
@@ -56,6 +57,8 @@ We need scripts for
       * `windowsXP`
       * `windows`
       * `commonLarceny`
+      * `linuxARM`
+      * `linuxARMpetit`
   * pulling that entire directory of log files from the file server
   * scraping the log files
   * formatting the summary information into HTML
@@ -69,22 +72,10 @@ Details:
   * In the past, we have performed nightly builds on Windows and PowerPC/MacOSX machines.
     * The Windows builds were discontinued long ago because any infinite loop or other problem that occurred during the build could be resolved only by sitting in front of the physical machine.
     * The PowerPC builds have been discontinued because we don't have a PowerPC machine that's always turned on; PowerPC builds can still be performed manually.
-  * Each autobuild machine has a copy of a script that drives the autobuild process each night.  (Warning: some of the details here are no longer true.)
-    * The script: [source:trunk/larceny_src/test/Scripts/checkout-svn-cdash checkout-svn-cdash]
-    * Actually, the usual way that it works is that each autobuild host has _several_ symbolic links to that same script, but with specially chosen names for the link's name.
+  * Each autobuild machine has a copy of a `nightly-build` script that drives the autobuild process each night.  (Warning: some of the details below are no longer true.)
+    * The usual way that it works is that each autobuild host has _several_ symbolic links to that same script, but with specially chosen names for the link's name.
       * (Yes, this is a strange way to do things.  But it does make the purpose of each link self-evident, once they are set up accordingly.)
-    * The parameters for the build (whether it should use Larceny or MzScheme as the host, whether it is a Native or Petit build, etc) are encoded in the link.
+    * The parameters for the build (whether it should use Larceny or MzScheme as the host, whether it is a Native or Petit build, etc) are encoded in the name of the link.
     * Then, each autobuild host has a single script (which Felix usually names `checkout-svn-mail`) that is run every night, which:
-      1. Runs each of the linked scripts, submitting the resulting dart log file to the CDash server
-      1. Emails Felix or Will with a very brief message saying that the nightly build occurred
-         * `checkout-svn-mail` is not under source control because we don't want to make the email and server addresses public.
-
-
-## Old Documentation
-
-Felix plans to document CDash a bit here.
-
-But until that happens, you can find out some somewhat outdated information about our autobuild infrastructure at [[MoreAboutDart]].
-
-(Felix originally set up a Dart server for continuous integration of autobuild results.  But the Dart2 server was a flaky single Java process, which meant that once any submission caused it to fail, the whole system came down with it.  After wasting time trying to fix Dart2, Felix decided to switch to the apparent successor product from KitWare: CDash.)
-
+      1. runs each of the linked scripts
+      1. uses `sftp` to send log files to the file server
