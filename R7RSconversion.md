@@ -3,9 +3,9 @@ This preliminary list is based upon the language changes noted on pages 77-80 of
 
 # Incompatibilities with R5RS
 
-Larceny's case sensitivity, as implemented to support R6RS, appears to be compatible with the draft R7RS, except `#!fold-case` and `#!no-fold-case` are treated as comments.
+Larceny's case sensitivity, as implemented to support R6RS, is compatible with the draft R7RS, except `#!fold-case` and `#!no-fold-case` are treated as comments.  Larceny has converted to the R7RS semantics for those flags.
 
-The `include-ci` library declaration needs to be added (but only to R7RS-style libraries).
+The `include-ci` library declaration has been added (but only to R7RS-style libraries).
 
 The underscore wildcard for `syntax-rules` was implemented for R6RS, as were the procedures `inexact` and `exact`.
 
@@ -16,11 +16,11 @@ The remaining incompatibilities omit R5RS features Larceny will retain for backw
 
 ## R7RS libraries
 
-R7RS libraries will be implemented on top of Larceny's support for R6RS libraries, and Larceny's ERR5RS mode will be replaced by an R7RS-compatible top level.  This is the biggest and most important item, but the lexical syntax should be updated first.
+R7RS libraries have been implemented on an equal basis with Larceny's support for R6RS libraries.  Larceny's ERR5RS mode is retained because it's useful for Larceny development, but most R7RS programmers will use a new R7RS-compatible top level.
 
 ## New syntaxes: `include`, `include-ci`, `cond-expand`
 
-Required only in R7RS mode.
+Implemented only for R7RS `define-library`.
 
 ## Exceptions
 
@@ -28,11 +28,11 @@ R7RS exceptions are mostly compatible with Larceny's R6RS-compatible exceptions,
 
 ## SRFI 9 records
 
-Unless the R7RS is somehow different from SRFI 9, this is trivial.
+Trivial.  Larceny extends `define-record-type` to allow ERR5RS and R6RS syntactic record syntax.
 
 ## Parameter objects
 
-R7RS parameter objects are unlikely to be fully compatible with Larceny's existing parameter objects.
+R7RS `make-parameter` is not fully compatible with Larceny's v0.97 semantics.  R7RS `make-parameter` has been extended to support Larceny's historical semantics insofar as possible.  The conflicting case is resolved by using R7RS semantics.
 
 ## Promises
 
@@ -40,7 +40,7 @@ R7RS parameter objects are unlikely to be fully compatible with Larceny's existi
 
 ## Bytevectors
 
-The lexical syntax is different, and most of the procedures have different names.  At least one procedure has the same name but takes its arguments in a different order.
+The lexical syntax is different, and most of the procedures have different names.  At least one procedure (`bytevector-copy!`) has the same name but takes its arguments in a different order.
 
 ## Vectors
 ## New procedure: `read-line`
@@ -67,7 +67,7 @@ With luck, these will be mostly compatible with Larceny's existing string and by
 
 ## New and revised procedures: `write`, `write-simple`, and `write-shared`
 
-The R7RS `write` procedure will write R7RS-specific syntax.  Interoperability with R6RS-specific syntax is likely to pose a problem.
+The R7RS `write` procedure writes R7RS-specific syntax unless the output port allows only R6RS syntax.
 
 ## `eof-object`
 
@@ -79,7 +79,7 @@ Syntax definitions are allowed wherever variable definitions are allowed, but th
 
 ## `syntax-rules` ellipsis
 
-Already provided (I think).
+Not yet implemented.  Might be tedious to implement.
 
 ## `syntax-error`
 
@@ -127,7 +127,7 @@ Already provided.
 
 ## `map` and `for-each` required to terminate on shortest argument list
 
-Incompatible with R6RS.
+Incompatible with R6RS, but this matters only for R6RS programs that violate R6RS semantics.  The punishment mandated by R6RS will be administered only in R6RS batch mode.
 
 ## `member` and `assoc` take optional third argument
 
@@ -156,7 +156,7 @@ Probably routine or already provided.
 
 ## Unicode
 
-Probably routine or already provided, but the `digit-value` procedure must be added.
+Already provided except for `digit-value`, which was added.
 
 ## New comment syntaxes
 
@@ -168,7 +168,7 @@ Straightforward.
 
 ## New lexical syntaxes for strings and symbols
 
-The big problem here is interoperability with R6RS.
+By default, Larceny allows both R7RS and R6RS lexical syntax except in R6RS batch mode.
 
 Syntactic differences between R6RS and R7RS:
 
@@ -199,17 +199,17 @@ Already provided.
 
 ## System environment, command line, and process exit status
 
-May be incompatible with R6RS.
+Apparently compatible with R6RS.
 
 The `emergency-exit` procedure bypasses dynamic-wind protection.
 
 ## Time
 
-Should be routine.
+Routine.
 
 ## Integer division
 
-Should be routine, but may conflict with R6RS.
+Routine.
 
 ## `load` takes second argument
 
@@ -232,15 +232,15 @@ Okay.
 
 ## Library syntax is different
 
-Should be routine.
+Routine.
 
 ## `include`, `include-ci`, `include-library-declarations`, `cond-expand`
 
-Should be routine.
+Routine.
 
 ## Standard libraries are different
 
-As with SRFI libraries, conflicts with R6RS names are likely.
+As with SRFI libraries, there are some conflicts with R6RS names.  Where possible, Larceny extends conflicting procedures and syntaxes to make renaming unnecessary.
 
 ## No identifier syntax
 
@@ -260,7 +260,7 @@ Reduces pressure to update Larceny's support for Unicode.
 
 ## Full numeric tower is optional
 
-Procedures whose semantics differs between R6RS and R7RS: `real?`, `rational?`, `integer?`.  (The R6RS semantics is available in R7RS via `real-valued?`, `rational-valued?`, and `integer-valued?`.)  This could be a problem.
+Procedures whose semantics differs between R6RS and R7RS: `real?`, `rational?`, `integer?`.  (The R6RS semantics is available in R7RS via `real-valued?`, `rational-valued?`, and `integer-valued?`.)  Larceny continues to use R6RS semantics, as the R7RS semantics is muddled and possibly self-contradictory.
 
 R6RS procedures absent from R7RS: `div`, `mod`, `div-and-mod`, `div0`, `mod0`, `div0-and-mod0`.
 
@@ -270,7 +270,7 @@ Will thought the R6RS allowed this as well.
 
 ## Incompatible semantics for `map`, `for-each`
 
-We'll use R7RS semantics, but may want to figure out how to make the semantics of these procedures mode-sensitive.
+Larceny uses R7RS semantics unless the program is running in R6RS batch mode.
 
 ## Optional third argument for `assoc` and `member`
 
@@ -290,7 +290,7 @@ Hooray.
 
 ## Different lexical syntax for bytevectors
 
-For interoperability, we'll have to support both syntaxes.
+For interoperability, Larceny supports both syntaxes.  The `#!r6rs` flag can be used to disable R7RS lexical syntax on input, and a parameter can tell Larceny not to use R7RS lexical syntax for newly opened output ports.
 
 ## No specified value for `when` and `unless` expressions
 
@@ -316,14 +316,14 @@ It looks as though the only serious conflicts are:
  * whether `#` is a delimiter
 
 Larceny will recognize both bytevector syntaxes, and will treat
-`#` as a delimiter.	 (Whether `#` counts as a delimiter
+`#` as a delimiter.  (Whether `#` counts as a delimiter
 could be mode-dependent, but we'll wait	to see whether that's
 really necessary.)
 
 The new `write-simple` and `write-shared` procedures
 will use R7RS lexical syntax for bytevectors.  The `write`
 and `display` procedures exported by `(rnrs io)` and
-`(scheme base)` will consult the execution mode.
+`(scheme base)` will consult the output port's syntax mode.
 
 Larceny's native procedures will eventually be changed to use
 the R7RS lexical syntax, but there's no rush there.
@@ -339,6 +339,7 @@ likely to have conflicts:
 <pre><code>
 assoc               (R7RS more general)
 bytevector-copy     (R7RS more general)
+bytevector-copy!    (incompatible when 5 arguments are passed)
 define-syntax       (R6RS more general)
 eqv?                (R7RS likely to be more traditional)
 error               (see below)
@@ -355,6 +356,9 @@ vector-for-each     (R7RS more general)
 vector-map          (R7RS more general)
 when                (R6RS implies R7RS requirements)
 </code></pre>
+
+Programs that import both `(scheme base)` and `(rnrs bytevectors)`
+will have to rename one version of `bytevector-copy!`.
 
 For `unless` and `when`, an R6RS-conforming definition
 will satisfy the R7RS requirements.
