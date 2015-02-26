@@ -1,4 +1,8 @@
-* Free Visual C++ Command Line Tools
+* Downloading Microsoft Compilers and Command Line Tools
+   * We're using Microsoft Visual Studio Community 2013.
+     * That's free but it takes a _very_ long time to download.  We probably don't need all of it.
+   * For development, Will uses the VS2013 x86 Native Tools Command Prompt.
+   * The bullets that follow this one are old and may be obsolete.
    * The .NET Framework SDK comes with a command line compiler, `cl.exe` that handles C and C++ and is the same compiler that comes with Visual C++.
      * Searching via Google: http://www.google.com/search?q=microsoft+.net+developer+download
    * The .NET Framework SDK has a C/C++ compiler, but it does not have the standard set of headers that you need to do Win32 development.  To be able to compile code that has directives like `#include "windows.h"`, you need to get the Platform SDK.
@@ -15,6 +19,10 @@ int main() { return 0; }
  * http://math.claremontmckenna.edu/ALee/emacs/emacs.html
 * Cygwin
  * http://x.cygwin.com/
+ * Cygwin isn't needed, but is very useful.
+   * In particular, cygwin is one way to obtain git, emacs, and other familiar tools.
+ * When downloading cygwin, selecting the parts you want is extremely tedious, time-consuming, and error-prone.  There's got to be a better way than going through the list of available downloads and checking every tool you think you want.
+
 
 ----
 
