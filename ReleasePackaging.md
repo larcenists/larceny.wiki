@@ -1,9 +1,9 @@
 The source package is easy.
-<pre><code>
-% svn export PATH-TO-REPOSITORY larceny-VERSION-src
-% tar czf larceny-VERSION-src.tar.gz larceny-VERSION-src
-% zip -r larceny-VERSION-src.zip larceny-VERSION-src
-</code></pre>
+ * On Larceny's GitHub page, click "Download ZIP".
+ * `unzip larceny-master.zip`
+ * `mv larceny-master.zip larceny-VERSION-src`
+ * `tar -czf larceny-VERSION-src.tar.gz larceny-VERSION-src`
+ * `zip -r larceny-VERSION-src.zip larceny-VERSION-src`
 
 The binary packages are a bit harder.
 
@@ -16,16 +16,10 @@ Lets simplify things by assuming you're starting with a nightly build from the a
      * `larceny-0.93-bin-common-cls-win32/` 
      * `larceny-0.93-bin-native-ia32-macosx/` 
      * `larceny-0.93-bin-petit-stdc-linux86/`
- * Here are the hosts and paths for the autobuilds (see also MoreAboutDart)
-   * artichoke (Linux IA32 native, Linux Petit): `/home/henchman/larcenytest/`
-   * CCIS (Solaris Sparc native, Solaris Petit): `/proj/will/pnkfelix/larcenytest/`
-   * poblano (Mac OS X IA32 native): `/Users/henchman/larcenytest/`
-   * Rasputin (Win32 IA32 native): `C:\Henchman\larcenytest\`
-   * Hercules (Mac OS X PowerPC Petit): `/home/pnkfelix/larcenytest/` 
-     * (not that it matters since only Felix can get to this machine...)
-     * It might be good to find a CCIS owned PowerPC Macintosh to do these autobuilds on, so that we'd all be able to log into the machine.
- * Felix is trying to mechanize the steps below; see [source:trunk/larceny_src/test/Scripts/package-bin-release.sh package-bin-release.sh]
-   * The above script currently does steps that are not completely documented below (particularly with respect to CommonLarceny).
+ * The Linux and OS X versions of native Larceny should be packaged automatically from the [nightly autobuilds](http://larceny.ccs.neu.edu/nightly/).
+ * The Windows version of native Larceny and the Linux version of Petit Larceny will probably have to be packaged by hand.
+ * The steps described below have been automated for Linux and OS X versions of native Larceny and Petit Larceny; see test/Scripts/package-bin-release.sh package-bin-release.sh
+   * That script currently does steps that are not completely documented below (particularly with respect to CommonLarceny).
    * In any case, the intention is that you copy the script somewhere else (like `/tmp/`), and then run the script while your working directory is the copy of `larceny_src/` that you made above.
 
 Having done that, just
@@ -38,14 +32,14 @@ Having done that, just
 ----
 
 The script will do the following:
- * Right now, the nightly builds use `svn checkout` instead of `svn export`.  This means you need to remove the `.svn` directories that are littered in the tree.  Here is a command that should do the trick:
+ * Right now, the nightly builds use `git clone` or `svn checkout`.  With `git clone`, you need to remove the `.git` directory.  With `svn checkout`, you need to remove the `.svn` directories that are littered in the tree.  Here is a command that should do the trick:
 ` 
 % find . -name .svn -type d | xargs rm -r
 `
  * Remove the `src` directory, since that's not part of the binary distribution.
    * There is some weirdness here on CommonLarceny; consult the [source:trunk/larceny_src/test/Scripts/package-bin-release.sh package-bin-release.sh] script to see what files and directory structures need to be preserved.
  * Remove the `test` directory, since that's not part of the binary distribution.
- * Remove the `include` directory from the non-Petit distributions.
+ * Remove the `include` directory from non-Petit distributions.
  * Remove `README-COMMON-LARCENY.txt` from the non Common Larceny distributions 
  * For Petit:
    * remove the `.o` files
@@ -67,6 +61,7 @@ The script will do the following:
                 "lib/Standard/file-system.sch"))
 </code></pre>
    * Will pointed out to PnkFelix today (August 5th 2008) that on Win32, we have *never* distributed compiled fasl files in `lib/Standard`.  Felix did not expect that but is not surprised.  Felix does think that this should be fixed; perhaps in time for 0.97; programmers using native Larceny should be able to expect `lib/Standard/file-system` to work, even if they do *not* have a C compiler installed.
+   * Will remains skeptical.  Larceny's FFI is suffering from bit rot; in particular, the `libresolv` library is likely to be incompatible or in a different file on 64-bit systems.  Until that is fixed, shipping compiled files that depend upon the FFI is asking for trouble.
 
 ### Common Larceny Notes
 
