@@ -1,25 +1,18 @@
-== Deprecated R6RS Syntax and Procedures ==
+# Deprecated R6RS Syntax and Procedures
 
 The implementors of Larceny wish to support all relevant
 standards for Scheme.
 
-Although a few of the R6RS features that Larceny
-currently supports are deprecated in Larceny,
-we have no plans to remove those features so
-long as the R6RS remains the relevant standard for
-R6RS-style programs.  On the other hand, we share the
-hope expressed by several R6RS editors that the R6RS
-will soon be superseded by revisions that address its
-problems.  In the case of several R6RS features that
-have been deprecated in Larceny, the simplest and best
-solution would be to remove the misfeature.
+The R7RS (small) standard supersedes several of the more
+unfortunate parts of the R6RS, but the R6RS remains
+relevant for R6RS libraries and programs written before
+the R7RS took effect.  Larceny continues to support the
+R6RS standard in its R6RS mode, but may abandon some of
+the R6RS-specific features in R7RS modes.
 
-Deprecation of an R6RS feature in Larceny is not meant
-to signal our determination to remove the feature from
-Larceny at the cost of compatibility with the relevant
-standard.  It is meant to warn our users that
- * we advocate removal or revision of the deprecated feature in the next revision of the relevant standard, and
- * we think there is or will be a growing consensus within the R6RS community that the feature should be removed or its specification changed in the next major revision of the R6RS.
+Deprecation of an R6RS feature in Larceny warns our users that (with a few exceptions noted below):
+ * the deprecated feature was removed in a later standard (R7RS), and
+ * the deprecated feature may not be supported by future versions of Larceny.
 
 ### `identifier-syntax`
 
@@ -27,7 +20,7 @@ Historically, Scheme expressions that look like identifiers have no side effects
 
 ### `char-titlecase`, `char-foldcase`
 
-Although Unicode defines locale-independent case conversions for characters, it usually makes more sense to perform case conversions on strings.
+Although Unicode defines locale-independent case conversions for characters, and these procedures were retained by the R7RS, it usually makes more sense to perform case conversions on strings.
 
 ### `endianness`, `eol-style`, `error-handling-mode`
 
@@ -43,11 +36,11 @@ The R6RS forbids `buffer-mode` and `buffer-mode?` to recognize Larceny's `datum`
 
 ### `make-record-constructor-descriptor`
 
-This procedure complicates the usual cases without simplifying the unusual cases enough to justify its existence.  Unfortunately, the R6RS provides no way to create a record without using this procedure.  We recommend that all programmers use the ERR5RS record system, which will be described by a SRFI, instead of the R6RS record system.  (In Larceny, ERR5RS records are the same as R6RS records, and ERR5RS record-type descriptors are the same as R6RS record-type descriptors, but the ERR5RS API is superior.)
+This procedure complicates the usual cases without simplifying the unusual cases enough to justify its existence.  Unfortunately, the R6RS provides no way to create a record without using this procedure.  We recommend that all programmers use the R7RS or SRFI 99 record systems instead of the R6RS record system.  (In Larceny, R7RS and SRFI 99 records are the same as R6RS records, and SRFI 99 record-type descriptors are the same as R6RS record-type descriptors, but the SRFI 99 API is superior.  The SRFI 99 API is also a fully compatible extension of R7RS records.)
 
 ### syntactic record layer
 
-Poor design of the record layers was mentioned by 10 of the 35 electors (out of 102) who voted against ratification of the R6RS.  See [for further discussion of this.  We recommend that all programmers use the ERR5RS record system, which will be described by a SRFI, instead of the R6RS record system.  (In Larceny, ERR5RS records are the same as R6RS records, and ERR5RS record-type descriptors are the same as R6RS record-type descriptors, but the ERR5RS API is superior.)
+Poor design of the record layers was mentioned by 10 of the 35 electors (out of 102) who voted against ratification of the R6RS.  We recommend that all programmers use the R7RS or SRFI 99 record systems instead of the R6RS record system.  (In Larceny, R7RS and SRFI 99 records are the same as R6RS records, and SRFI 99 record-type descriptors are the same as R6RS record-type descriptors, but the SRFI 99 API is superior.  The SRFI 99 API is also a fully compatible extension of R7RS records.)
 
 If you feel compelled to use an R6RS API, use the procedural layer, which has fewer problems than the R6RS syntactic layer.  Do not be fooled by the R6RS's misleading assertions that the syntactic layer is more efficient than the procedural layer; those assertions are not true in well-engineered implementations such as Larceny.
 
@@ -61,21 +54,11 @@ These procedures aren't really deprecated, but their names are misleading and th
 
 ### `with-input-from-file`, `with-output-to-file`
 
-These procedures implement a paradigm that breaks down in multithreaded programs.
+Although these procedures were retained by the R7RS, they implement a paradigm that breaks down in multithreaded programs.
 
 ### `open-string-output-port`, `open-bytevector-output-port`
 
-These poorly designed procedures do not interoperate conveniently with `call-with-port`.  Use the following procedures instead:
-<pre><code>
-open-output-string
-get-output-string
-reset-output-string
-open-output-bytevector
-get-output-bytevector
-reset-output-bytevector
-open-input/output-bytevector
-</code></pre>
-The first three procedures above are specified by SRFI 6, and the next three are analogous.  The `get-output-bytevector` and `reset-output-bytevector` procedures also work on the input/output ports created by `open-input/output-bytevector`.
+These poorly designed procedures do not interoperate conveniently with `call-with-port`.  Use the R7RS procedures instead.
 
 ### `set-port-position!` on textual output ports
 
@@ -83,7 +66,7 @@ The R6RS semantics for `set-port-position!` models the Posix semantics, which is
 for binary i/o and for textual i/o in which each character is represented by a single byte.
 In a failed attempt to extend the Posix semantics to Unicode i/o, the R6RS requires the second argument
 to `set-port-position!` to be a value returned by some previous call to `port-position` on the
-same port.  Larceny's R6RS mode enforces that restriction (and its R5RS and ERR5RS modes issue a
+same port.  Larceny's R6RS mode enforces that restriction (and its R5RS and R7RS modes issue a
 warning if the restriction is violated), but that restriction is not enough to provide a sane semantics
 for textual output ports that use variable-length encodings, and the R6RS does not specify any semantics
 for that situation.
