@@ -27,7 +27,7 @@ Having done that, just
  1. remove `doc/UserManual/*.txt` (FIXME: the script should do this)
  1. copy the appropriate user manuals into `doc/UserManual` (FIXME: the script should do this)
  1. tar/gzip the directory
- 1. when all binary versions have been made and tested, make a TaggedVersion of the source
+ 1. when all binary versions have been made and tested, make a [tagged version](https://help.github.com/articles/creating-releases/) of the source
 
 ----
 
