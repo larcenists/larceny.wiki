@@ -18,4 +18,5 @@ If a deprecated syntax is mandated by the R6RS, then Larceny supports the syntax
  * [[Deprecated SRFIs|DeprecatedSRFIs]]
  * [[Deprecated R5RS Syntax and Procedures|DeprecatedR5RSSyntaxAndProcedures]]
  * [[Deprecated R6RS Syntax and Procedures|DeprecatedR6RSSyntaxAndProcedures]]
+ * [[Deprecated R7RS Syntax and Procedures|DeprecatedR7RSSyntaxAndProcedures]]
 
