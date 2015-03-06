@@ -1,4 +1,4 @@
-This preliminary list is based upon the language changes noted on pages 77-80 of the [R7RS small](http://trac.sacrideo.us/wg/raw-attachment/wiki/WikiStart/r7rs.pdf) standard and [errata](http://trac.sacrideo.us/wg/wiki/R7RSSmallErrata).
+This list is based upon the language changes noted on pages 77-80 of the [R7RS small](http://trac.sacrideo.us/wg/raw-attachment/wiki/WikiStart/r7rs.pdf) standard and [errata](http://trac.sacrideo.us/wg/wiki/R7RSSmallErrata).
 
 
 # Incompatibilities with R5RS
@@ -20,7 +20,7 @@ R7RS libraries have been implemented on an equal basis with Larceny's support fo
 
 ## New syntaxes: `include`, `include-ci`, `cond-expand`
 
-Implemented only for R7RS `define-library`.
+Implemented only for R7RS `define-library`, and only at top level.
 
 ## Exceptions
 
@@ -46,28 +46,26 @@ The lexical syntax is different, and most of the procedures have different names
 ## New procedure: `read-line`
 ## New procedure: `flush-output-port`
 
-If these are compatible with the R6RS, then Larceny has nothing more to do here.
+These are compatible with the R6RS, then Larceny has nothing more to do here.
 
 ## Ports
 
-R7RS ports aren't the same as R6RS ports, thank goodness, but Will doesn't yet know whether there are any outright conflicts.  Part of the API will be different.
+R7RS ports aren't the same as R6RS ports, thank goodness, but there don't seem to be any outright conflicts.
 
-Watch out for "an error that satisfies `file-error?` is signalled".
-
-Whether textual and binary ports are disjoint is implementation-dependent.  In Larceny, they'll be disjoint (for interoperability with R6RS) but some textual operations might be allowed on binary ports.
+Whether textual and binary ports are disjoint is implementation-dependent.  In Larceny, they're disjoint (for interoperability with R6RS) but some textual operations might be allowed on binary ports.
 
 The new `open-binary-input-file` procedure conflicts with Larceny's existing procedure of the same name, because Larceny's procedure returns a textual port.  In `stdio.sch`, the definition of that procedure and five others is preceded by a FIXME comment that says those six procedures should go away as soon as possible.
 
-New procedures: `open-binary-input-file`, `read-u8`, `peek-u8`, `u8-ready?`, `read-bytevector`, `read-bytevector!`, `write-shared`, `write-simple`, `write-u8`, `write-bytevector`.  The `peek-u8` and `u8-ready?` procedures could pose a problem.
+New procedures: `open-binary-input-file`, `read-u8`, `peek-u8`, `u8-ready?`, `read-bytevector`, `read-bytevector!`, `write-shared`, `write-simple`, `write-u8`, `write-bytevector`.
 
 ## String ports
 ## Bytevector ports
 
-With luck, these will be mostly compatible with Larceny's existing string and bytevector ports.
+These are mostly compatible with Larceny's existing string and bytevector ports.
 
 ## New and revised procedures: `write`, `write-simple`, and `write-shared`
 
-The R7RS `write` procedure writes R7RS-specific syntax unless the output port allows only R6RS syntax.
+The R7RS `write` procedure writes R7RS-specific syntax unless the output port allows only R6RS syntax.  Even then, R7RS syntax will be used when no R6RS syntax applies (e.g. for circular objects).
 
 ## `eof-object`
 
@@ -75,7 +73,7 @@ Already provided.
 
 ## Syntax definitions
 
-Syntax definitions are allowed wherever variable definitions are allowed, but the scope rules are probably different from R6RS.
+Syntax definitions are allowed wherever variable definitions are allowed, but the scope rules are slightly different from R6RS.  Larceny will probably continue to use R6RS scope rules.
 
 ## `syntax-rules` ellipsis
 
@@ -83,7 +81,7 @@ Not yet implemented.  Might be tedious to implement.
 
 ## `syntax-error`
 
-Unknown.
+Took some doing, but it's done.
 
 ## `letrec*`
 
@@ -127,7 +125,7 @@ Already provided.
 
 ## `map` and `for-each` required to terminate on shortest argument list
 
-Incompatible with R6RS, but this matters only for R6RS programs that violate R6RS semantics.  The punishment mandated by R6RS will be administered only in R6RS batch mode.
+Incompatible with R6RS, but this matters only for R6RS programs that violate R6RS semantics.  The punishment mandated by R6RS will be administered only in R6RS batch mode.  (And maybe not even then; if so, it's a bug so benign no one is likely to complain about it.)
 
 ## `member` and `assoc` take optional third argument
 
@@ -140,23 +138,23 @@ Already provided except for `exact-integer?` and `square`.
 ## `-` and `/` take one or more arguments
 ## Character and string comparison predicates take two or more arguments
 
-Already provided.
+Already provided except for the `-ci` versions, which were upgraded.
 
 ## New procedures: `make-list`, `list-copy`, `list-set!`, `string-map`, `string-for-each`, `string->vector`, `vector-append`, `vector-copy`, `vector-map`, `vector-for-each`, `vector->string`, `vector-copy!`, `string-copy`
 
-Already provided or routine, but some are incompatible with R6RS procedures.
+Already provided or routine, but some are incompatible with R6RS procedures.  All incompatibilities were resolved by extending the R6RS procedure to use R7RS semantics.
 
 ## Optional _start_ and _end_ arguments for some procedures
 
-Probably routine, but may be incompatible with some R6RS procedures.
+Routine.
 
 ## Some list procedures defined on circular lists
 
-Probably routine or already provided.
+Routine or already provided.
 
 ## Unicode
 
-Already provided except for `digit-value`, which was added.
+Already provided except for `digit-value`, which was added.  Some Unicode bugs were fixed during the upgrade to Unicode 7.0.0.
 
 ## New comment syntaxes
 
@@ -213,7 +211,7 @@ Routine.
 
 ## `load` takes second argument
 
-Could be a problem.
+Turned out to be routine.
 
 ## New procedure: `call/cc`
 
@@ -256,7 +254,7 @@ Might as well continue to use R6RS condition system.
 
 ## Full Unicode not required
 
-Reduces pressure to update Larceny's support for Unicode.
+Larceny supports full Unicode 7.0.0, including all four normalization forms.
 
 ## Full numeric tower is optional
 
