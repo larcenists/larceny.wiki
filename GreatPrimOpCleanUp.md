@@ -109,7 +109,7 @@ fxrshl:fix:fix                    ; fxrshl (IAssassin) includes run-time checkin
 &gt;:flo:flo
 &lt;=:flo:flo
 &gt;=:flo:flo
-&lt;&gt;:flo:flo
+&lt;&gt;:flo:flo                        ; not implemented on IAssassin
 
 +:flo:flo
 -:flo:flo
