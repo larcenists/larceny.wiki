@@ -120,7 +120,7 @@ The above list is subject to revision, of course, but it would be good to suppor
 
 ### Bignums
 
-The following primops have a different character, and were added to IAssassin only recently.  For now, they are used only within `src/Lib/Arch/IAssassin/primops.sch`, and only within a few procedures.  Other architectures can implement those procedures portably within using these primops, so we don't have to implement these primops on all architectures.
+The following primops have a different character, and were added to IAssassin only recently.  For now, they are used only within `src/Lib/Arch/IAssassin/primops.sch`, and only within a few procedures.  Other architectures can implement those procedures portably without using these primops, so we don't have to implement these primops on all architectures.
 
 <pre><code>
 bignum-add-step!
