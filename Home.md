@@ -41,7 +41,7 @@ We also have a user mailing list: [https://lists.ccs.neu.edu/bin/listinfo/larcen
 
 ## Help with Git
 
- * TODO
+ * [branching and merging](http://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
 
  * outdated svn material: [[SvnCheckout]]
  * outdated svn material: [[SvnHttpCheckout]]
