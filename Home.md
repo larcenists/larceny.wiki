@@ -7,12 +7,12 @@ Larceny's Github site, which includes the page you are reading, is used by Larce
 
 ## Bug/Ticket Submissions
 
-If you're here to report a bug, ... (TBD: Felix has not yet determined what the current/default settings are for issue-filing privleges in the github repository.  Felix is guessing that anyone can file issues but has not yet confirmed this.)
+If you're here to report a bug, please do so.  And we thank you.
 
 ## Developer Resources
 
 You can
- * check out the source code via git ([[GitCheckout]], to be written)
+ * check out the source code using git
  * browse the [source code](https://github.com/larcenists/larceny)
  * browse the [revision log](https://github.com/larcenists/larceny/commits/master).
 More general instructions on accessing the repository are at [[GitCheckout]].
