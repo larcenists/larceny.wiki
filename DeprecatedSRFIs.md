@@ -1,6 +1,6 @@
 ## Deprecated SRFIs
 
-Larceny v0.97 supports all final SRFIs except for those listed below.  Some of the unsupported SRFIs may be supported in future versions of Larceny, but are listed below to make the list of unsupported final SRFIs complete.
+Larceny v0.99 supports all final SRFIs except for those listed below.  Some of the unsupported SRFIs may be supported in future versions of Larceny, but are listed below to make the list of unsupported final SRFIs complete.
 
 ### SRFI 0 (feature-based conditional expansion construct)
 
@@ -100,7 +100,7 @@ Although Larceny supports SRFI 66, octet vectors have been superseded by the R6R
 
 ### SRFI 69 (basic hash tables)
 
-Although Larceny supports SRFI 69, that SRFI contains several design errors and several inherent inefficiencies.  For applications that require hashtables that are compatible with `eq?` or `eqv?` comparisons, Larceny's R6RS-style hashtables are likely to be orders of magnitude more efficient than SRFI 69 hashtables.  Use R6RS-style hashtables instead.
+Although Larceny supports SRFI 69, that SRFI contains several design errors and several inherent inefficiencies.  For applications that require hashtables that are compatible with `eq?` or `eqv?` comparisons, Larceny's R6RS-style hashtables are likely to be orders of magnitude more efficient than SRFI 69 hashtables.  Use R6RS-style hashtables instead, which are provided by SRFI 126 as well as by ```(rnrs hashtables)```.
 
 ### SRFI 70 (numbers)
 
@@ -136,7 +136,7 @@ Larceny does not support SRFI 89, which presupposes the deprecated SRFI 88.
 
 ### SRFI 90 (extensible hash table constructor)
 
-Larceny does not support SRFI 90, which presupposes the deprecated SRFIs 69, 88, and 89 while adding only one truly useful feature, weak references, which should be the subject of an independent SRFI.  Use R6RS-style hashtables instead.
+Larceny does not support SRFI 90, which presupposes the deprecated SRFIs 69, 88, and 89 while adding only one truly useful feature, weak references, which are the subject of SRFI 124 and will eventually be supported by Larceny's implementation of SRFI 126.  Use R6RS-style hashtables instead, which are specified by both R6RS and SRFI 126.
 
 ### SRFI 94 (type-restricted numerical functions)
 
@@ -144,7 +144,7 @@ Larceny does not support SRFI 94, parts of which have been superseded by R6RS st
 
 ### SRFI 95 (sorting and merging)
 
-Although Larceny supports SRFI 95, its most important features have been superseded by an R6RS standard library.  Use the R6RS sorting procedures instead.
+Although Larceny supports SRFI 95, its most important features have been superseded by an R6RS standard library and by SRFI 132.  Use the R6RS sorting procedures or SRFI 132 instead.
 
 ### SRFI 97 (SRFI libraries)
 
@@ -154,7 +154,7 @@ R6RS purists who say Larceny's more liberal `import` syntax violates an "absolut
 
 ### SRFI 99 (ERR5RS records)
 
-Although Larceny continues to support SRFI 99, Larceny has extended the `define-record-type` syntax of R7RS `(scheme base)` to allow ERR5RS and R6RS syntaxes in addition to the syntax described by the R7RS.  We recommend using the portable R7RS (and SRFI 9) syntax where possible, using the more expressive ERR5RS syntax and ERR5RS procedural layers only when necessary.
+Although Larceny continues to support SRFI 99, Larceny has extended the `define-record-type` syntax of R7RS `(scheme base)` to allow ERR5RS and R6RS syntaxes in addition to the syntax described by the R7RS.  We recommend using the portable R7RS, SRFI 9, and SRFI 131 syntax where possible, using the more expressive ERR5RS syntax and ERR5RS procedural layers only when necessary.
 
 Although Larceny continues to support R6RS records, and we have gone to considerable trouble to make the R6RS syntactic and procedural layers interoperable with more recent standards, we recommend against using R6RS records.  The R6RS record layers are not even fully compatible with each other, so they will never be fully compatible with any extension of R6RS records.
 
@@ -185,3 +185,23 @@ Larceny does not support SRFI 109.
 ### SRFI 110 (sweet-expressions (t-expressions))
 
 Larceny does not support SRFI 110.
+
+### SRFI 114 (comparators)
+
+Although Larceny supports SRFI 114, it has been superseded by SRFI 128.
+
+### SRFI 118 (simple adjustable-size strings)
+
+Larceny does not support SRFI 118.
+
+### SRFI 119 (wisp: simpler indentation-sensitive scheme )
+
+Larceny does not support SRFI 119.
+
+### SRFI 120 (timer APIs)
+
+Larceny does not yet support SRFI 120.
+
+### SRFI 128 (comparators (reduced))
+
+Although Larceny supports SRFI 128, that specification includes gratuitous absolute requirements that preclude efficient implementation of its general-purpose hash function.  As benchmarked in Larceny, SRFI 128's ```default-hash``` is two to three decimal orders of magnitude slower than SRFI 126's ```equal-hash``` when hashing bytevectors, vectors, and lists.  SRFI 126 is also superior because ```equal-hash``` terminates on all arguments, while SRFI 128's ```default-hash``` does not terminate on cyclic structures.  If your program involves hashing, use the hash functions exported by SRFI 126.
