@@ -159,44 +159,29 @@ Although Larceny continues to support SRFI 99, Larceny has extended the `define-
 Although Larceny continues to support R6RS records, and we have gone to considerable trouble to make the R6RS syntactic and procedural layers interoperable with more recent standards, we recommend against using R6RS records.  The R6RS record layers are not even fully compatible with each other, so they will never be fully compatible with any extension of R6RS records.
 
 ### SRFI 100 (define-lambda-object)
-
-Larceny does not support SRFI 100.
-
 ### SRFI 105 (curly-infix-expressions)
 
-Larceny does not support SRFI 105.
+Larceny does not support SRFI 100 or SRFI 105.
 
 ### SRFI 106 (basic socket interface)
 
 Larceny does not yet support SRFI 106.
 
 ### SRFI 107 (XML reader syntax)
-
-Larceny does not support SRFI 107.
-
 ### SRFI 108 (named quasi-literal constructors)
-
-Larceny does not support SRFI 108.
-
 ### SRFI 109 (extended string quasi-literals)
-
-Larceny does not support SRFI 109.
-
 ### SRFI 110 (sweet-expressions (t-expressions))
 
-Larceny does not support SRFI 110.
+Larceny does not support SRFI 107, SRFI 108, SRFI 109, or SRFI 110.
 
 ### SRFI 114 (comparators)
 
 Although Larceny supports SRFI 114, it has been superseded by SRFI 128.
 
 ### SRFI 118 (simple adjustable-size strings)
-
-Larceny does not support SRFI 118.
-
 ### SRFI 119 (wisp: simpler indentation-sensitive scheme )
 
-Larceny does not support SRFI 119.
+Larceny does not support SRFI 118 or SRFI 119.
 
 ### SRFI 120 (timer APIs)
 
