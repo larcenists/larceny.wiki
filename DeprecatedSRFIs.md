@@ -187,6 +187,6 @@ Larceny does not support SRFI 118 or SRFI 119.
 
 Larceny does not yet support SRFI 120.
 
-### SRFI 128 (comparators (reduced))
+### SRFI 130 (cursor-based string library)
 
-Although Larceny supports SRFI 128, that specification includes gratuitous absolute requirements that preclude efficient implementation of its general-purpose hash function.  As benchmarked in Larceny, SRFI 128's ```default-hash``` is two to three decimal orders of magnitude slower than SRFI 126's ```equal-hash``` when hashing bytevectors, vectors, and lists.  SRFI 126 is also superior because ```equal-hash``` terminates on all arguments, while SRFI 128's ```default-hash``` does not terminate on cyclic structures.  If your program involves hashing, use the hash functions exported by SRFI 126.
+In Larceny, string cursors are the same as string indexes, but using the low-level operations on string cursors will be slower than using arithmetic operations on string indexes.  SRFI 130 provides several useful features, however, and the only reason it appears within this list of deprecated SRFIs is that it promotes the idea that string cursors are faster than string indexes, which is just not true in Larceny and is unlikely to become true in most other native-code implementations of R7RS and R6RS Scheme.
