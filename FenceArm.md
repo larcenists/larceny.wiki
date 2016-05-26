@@ -75,5 +75,6 @@ it as a stack pointer for Larceny's stack cache is within the
 intended use of the register and should be okay.
 
 Will has built and tested experimental versions of ARM Larceny in which r9
-is used as REG5 and r12 is used as TMP1, so that much is known to work.
+is used as REG3 or REG4 (he's forgotten which) and r12 is used as TMP1, so
+that much is known to work.
 Using r13 (SP) as STKP will take a little more work.
