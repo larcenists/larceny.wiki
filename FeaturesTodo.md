@@ -1,4 +1,17 @@
-# [[R7RS conversion|R7RSconversion]]
+# Features to add, things to do
+
+## v1.xx
+ * clean up C code
+ * improve [[ARMv7 code generator|FenceArm]]
+ * update benchmarks
+   * add SRFI benchmarks
+ * add another build host
+ * propose new SRFIs
+   * [[immutable texts|ImmutableTexts]]
+   * R7RS naming convention for SRFIs
+   * R7RS file naming conventions
+ * [[GreatPrimOpCleanUp]]
+ * [[TwobitCompilerTodo]]
 
 ## v0.99
  * [[R7RS conversion|R7RSconversion]]
@@ -43,10 +56,7 @@
  * [[FfiTodo]]
  * [[LibrariesTodo]]
  * [[InlineNativeAssemblyInMacscheme]]
- * anything left over from [[R6RS conversion|R6RSconversion]]
- * [[SaneMacrosTodo]]
- * [[ModuleSystemTodo]]
- * alternative representations for strings
+ * alternative representations for strings (needed by regional collector)
  * reader customization
  * Left over from v0.92 and v0.93 (possibly done by now):
    * [[RationalizeHeapsTodo]]
@@ -56,6 +66,4 @@
  * [[TopLevel]]
  * [[SemanticsConversion]]
  * [[RepresentationInference]]
- * [[GreatPrimOpCleanUp]]
- * [[TwobitCompilerTodo]]
  * [[DeveloperManualTodo]]
