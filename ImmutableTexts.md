@@ -23,7 +23,8 @@ to users of immutable texts.
 
 An immutable text can be represented as a record with these fields:
  * length of text
- * bytevector index of the first character in the text
+ * number of the text's characters contained within the first bytevector
+   * (they will be the last characters within that bytevector)
  * vector of bytevectors
    * every bytevector is a UTF-8 sequence of characters (code points)
    * every bytevector except possibly the last contains exactly N characters
@@ -34,7 +35,7 @@ but really small values of N increase the number of bytevectors needed and thus
 increase space.
 
 The first two fields of that record could be combined into a single field,
-because the bytevector index of the first character will always be less than N.
+because the number of characters will never be more than N.
 That trick would save 8 bytes per text, and would probably not cost any time.
 
 The following table compares several possible representations for texts and strings
@@ -81,28 +82,26 @@ empty text               40         8        8         8
 1024 characters        1192      1032  <= 2056   <= 4104
 ```
 
-Suppose t is a text containing n characters,
-with the first character at bytevector index i0
-and a vector v of bytevectors bv0, ..., bvk.
-Then (text-ref t i) would be computed as follows:
- * make sure t is a text and i is a fixnum
- * fetch n and i0 from t
- * range check 0 <= i < n
- * if i0 is zero then compute
-   * j = (div i N)
-   * ii = (mod i N)
- * else if (bytevector-length bv0) is N then compute
-   * j = (div (+ i i0) N)
-   * ii = (div (+ i i0) N)
- * else compute
-   * c = number of characters in bv0 starting at i0
-   * j = (div (+ i (- N c)) N)
-   * ii = (div (+ i (- N c)) N)
- * fetch bvj = (vector-ref v j)
- * if (bytevector-length bvj) is N then return
-   * (integer->char (bytevector-ref bvj ii))
- * else return character ii in bvj
+Suppose `t` is a text containing n characters,
+a vector `v` of bytevectors `bv0, ..., bvk`
+with the last `n0` characters of `bv0` belonging to `t`.
+Then `(text-ref t i)` would be computed as follows:
+ * make sure `t` is a text and `i` is a fixnum
+ * fetch `n` and `n0` from `t`
+ * range check `0 <= i < n`
+ * compute
+   * `j = (div (+ i (- N n0)) N)`
+   * `ii = (mod (+ i (- N n0)) N)`
+ * fetch `bvj = (vector-ref v j)`
+ * if `(bytevector-length bvj)` is N then return
+   * `(integer->char (bytevector-ref bvj ii))`
+ * else if `j` is 0 and `(bytevector-length bvj)` is `n0` then return
+   * `(integer->char (bytevector-ref bvj ii))`
+ * else scan `bvj` for character `ii`
 
-The c of that computation could be pre-computed and encoded
-in the same field with both n and i0, because both are less
-than or equal to N.
+Even the last step takes O(1) time because N is fixed.
+
+(On 64-bit machines, you can scan 8 Ascii characters at a time
+by masking them to extract the high-order bits of each byte.
+That should be a worthwhile speedup for texts that contain a
+lot of Ascii characters.)
