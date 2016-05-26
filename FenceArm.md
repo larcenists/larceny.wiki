@@ -67,8 +67,10 @@ compiled by Larceny's compiler.
 
 The AAPCS explicitly sanctions private calling conventions but also
 says stack invariants must be preserved.
-That surely means we need to preserve stack alignment and a red zone,
-but it may mean more.
+The stack must always be word-aligned (multiple of 4) and must be
+double-word-aligned (multiple of 8) at a "public interface"; the
+generic Fence code generator already guarantees double-word alignment.
+We'll need a red zone as well.
 
 Some uses of SP are deprecated, but it looks as though using
 it as a stack pointer for Larceny's stack cache is within the
