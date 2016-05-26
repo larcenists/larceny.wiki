@@ -1,8 +1,10 @@
 A list of the various variants of Larceny that have been developed:
 
- * [[SparcNativeLarceny]] (the first [[NativeCodeLarceny]])
+ * [[NativeCodeLarceny]]
+   * [[SparcNativeLarceny]] (no longer supported)
+   * [[IAssassinLarceny]] (x86)
+   * [[ArmLarceny]] (ARMv7)
  * [[PetitLarceny]]
    * [[PetitLarceny-Stdc]]
-   * [[PetitLarceny-Nasm]]
- * [[CommonLarceny]]
- * [[IAssassinLarceny]] (which PnkFelix thinks of as a [[NativeCodeLarceny]]) at this point.
+   * [[PetitLarceny-Nasm]] (not supported, but possibly due for revival)
+ * [[CommonLarceny]] (no release since v0.97)
