@@ -23,8 +23,7 @@ to users of immutable texts.
 
 An immutable text can be represented as a record with these fields:
  * length of text
- * number of the text's characters contained within the first bytevector
-   * (they will be the last characters within that bytevector)
+ * number of characters at the beginning of the first bytevector that do *not* belong to the text
  * vector of bytevectors
    * every bytevector is a UTF-8 sequence of characters (code points)
    * every bytevector except possibly the last contains exactly N characters
@@ -35,8 +34,10 @@ but really small values of N increase the number of bytevectors needed and thus
 increase space.
 
 The first two fields of that record could be combined into a single field,
-because the number of characters will never be more than N.
+because the number of skipped characters will never be more than N.
 That trick would save 8 bytes per text, and would probably not cost any time.
+
+## Analysis
 
 The following table compares several possible representations for texts and strings
 of length n, assuming Ascii characters and a 64-bit word with Larceny-like
@@ -53,6 +54,8 @@ bytevector, UTF-8           8     +    n          n               n
 bytevector, UTF-16          8     +  2*n        2*n             2*n
 bytevector, UTF-32          8     +  4*n        4*n             4*n
 ```
+
+## Space
 
 UTF representations of an empty text occupy 8 bytes of storage, while an
 immutable empty text occupies 40 bytes (1 word for each of three fields
@@ -82,20 +85,22 @@ empty text               40         8        8         8
 1024 characters        1192      1032  <= 2056   <= 4104
 ```
 
+## `text-ref`
+
 Suppose `t` is a text containing n characters,
 a vector `v` of bytevectors `bv0, ..., bvk`
-with the last `n0` characters of `bv0` belonging to `t`.
+with the first `i0` characters of `bv0` not part of `t`.
 Then `(text-ref t i)` would be computed as follows:
  * make sure `t` is a text and `i` is a fixnum
- * fetch `n` and `n0` from `t`
+ * fetch `n` and `i0` from `t`
  * range check `0 <= i < n`
  * compute
-   * `j = (div (+ i (- N n0)) N)`
-   * `ii = (mod (+ i (- N n0)) N)`
+   * `j = (div (+ i i0) N)`
+   * `ii = (mod (+ i i0) N)`
  * fetch `bvj = (vector-ref v j)`
  * if `(bytevector-length bvj)` is N then return
    * `(integer->char (bytevector-ref bvj ii))`
- * else if `j` is 0 and `(bytevector-length bvj)` is `n0` then return
+ * else if `j` is 0 and `(bytevector-length bvj)` is `n0+n` then return
    * `(integer->char (bytevector-ref bvj ii))`
  * else scan `bvj` for character `ii`
 
