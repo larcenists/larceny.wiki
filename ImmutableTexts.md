@@ -110,3 +110,47 @@ Even the last step takes O(1) time because N is fixed.
 by masking them to extract the high-order bits of each byte.
 That should be a worthwhile speedup for texts that contain a
 lot of Ascii characters.)
+
+
+## `subtext`
+
+Subtexts can always be calculated without allocating new bytevectors
+to hold characters, but it will generally be necessary to allocate
+a new record and a new vector to hold the bytevectors whose characters
+belong to the subtext.
+
+If the original text has only one bytevector, then its bytevector and
+vector can be shared with the subtext.
+
+If the subtext's length is closer to 0 than to N, it may make sense
+to allocate a new vector and small bytevector provided the subtext's
+required bytevector length is significantly more than 16 bytes less
+than the original's bytevector length.  This is probably in the noise.
+
+
+## `text-append`
+
+When appending two texts, it is always possible to avoid copying more
+than N characters of the longer text.
+
+If the second text's characters start at the beginning of its first
+bytevector, then it will not be necessary to copy any of its characters
+provided all of the first text's characters are copied (or its last
+bytevector contains N characters).
+
+If the first text's last bytevector contains N characters, then it
+will not be necessary to copy any of its characters provided all of
+the second text's characters are copied (or its characters start at
+the beginning of its first bytevector).
+
+If both are true, then no copying of characters is necessary.
+
+The `substring` and `text-append` procedures can be written to make
+those special cases more common by biasing them toward creating texts
+whose characters either start at the beginning of the first bytevector
+or completely fill the last bytevector.
+
+In the general case, when appending several texts, the thing to do is
+to find the longest sequence of texts that can be appended without
+copying characters, and then copy all characters on either side of
+that longest sequence.
