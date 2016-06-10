@@ -17,9 +17,9 @@ You can
  * browse the [revision log](https://github.com/larcenists/larceny/commits/master).
 More general instructions on accessing the repository are at [[GitCheckout]].
 
-Larceny is built and tested nightly on several machines.  You can view test summaries and the raw [log files](http://larceny.ccs.neu.edu/nightly/) for the previous night's build.  If you're feeling lucky, and want to try out the very latest and least stable version available, you can [download an autobuilt binary release](http://larceny.ccs.neu.edu/nightly/) of the nightly build for Linux or MacOS X.
+Larceny is built and tested nightly on several machines.  You can view test summaries and the raw [log files](http://cesura17.net/~larcenists/Nightly/) for the previous night's build.  If you're feeling lucky, and want to try out the very latest and least stable version available, you can [download an autobuilt binary release](http://cesura17.net/~larcenists/Nightly/) of the nightly build for Linux or MacOS X.
 
-[Documentation](http://larceny.ccs.neu.edu/doc) is also autobuilt nightly.  If you think an error is occurring, check the [documentation build log](http://larceny.ccs.neu.edu/doc/buildlog.html).
+[Documentation](http://cesura17.net/~larcenists/Nightly/doc) is also autobuilt nightly.  If you think an error is occurring, check the [documentation build log](http://http://cesura17.net/~larcenists/Nightly//doc/buildlog.html).
 
 [Larceny's main web site](http://www.larcenists.org/) may be of interest if you are a user (or a developer pretending to be a user).
 
