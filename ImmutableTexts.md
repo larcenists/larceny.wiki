@@ -98,10 +98,12 @@ Then `(text-ref t i)` would be computed as follows:
    * `j = (div (+ i i0) N)`
    * `ii = (mod (+ i i0) N)`
  * fetch `bvj = (vector-ref v j)`
- * if `(bytevector-length bvj)` is N then return
-   * `(integer->char (bytevector-ref bvj ii))`
- * else if `j` is 0 and `(bytevector-length bvj)` is `n0+n` then return
-   * `(integer->char (bytevector-ref bvj ii))`
+ * if
+   * any of these are true:
+     * `j` is 0 and `(bytevector-length bvj)` is `i0+n`
+     * or `j` is less than `(- (vector-length v) 1)` and `(bytevector-length bvj)` is N
+     * or `j` is `(- (vector-length v) 1)` and `(bytevector-length bvj)` is `(mod (+ i0 n) N)`
+   * then return `(integer->char (bytevector-ref bvj ii))`
  * else scan `bvj` for character `ii`
 
 Even the last step takes O(1) time because N is fixed.
