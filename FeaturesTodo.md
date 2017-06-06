@@ -1,13 +1,23 @@
 # Features to add, things to do
 
 ## v1.xx
+ * add [R7RS Red Edition](http://trac.sacrideo.us/wg/wiki/RedEdition) libraries and tests (done)
+ * add new SRFIs, especially SRFIs proposed for [Orange Edition](http://trac.sacrideo.us/wg/wiki/OrangeDocket):
+   * SRFI 141 (integer division)
+   * SRFI 142 (bitwise operations), almost identical to SRFI 151
+   * SRFI 143 (fixnums)
+   * SRFI 144 (flonums), not yet final
+   * SRFI 151 (bitwise operations), not yet final, supersedes SRFI 142
+   * SRFI 122 (intervals and arrays)
+   * SRFI 146 (immutable maps), not yet final
  * clean up C code
  * improve [[ARMv7 code generator|FenceArm]]
  * update benchmarks
-   * add SRFI benchmarks
+   * add R7RS Red Edition benchmarks
+   * run benchmarks on ARMv7
  * add another build host
  * propose new SRFIs
-   * [[immutable texts|ImmutableTexts]]
+   * [[immutable texts|ImmutableTexts]] (done, SRFI 135)
    * R7RS naming convention for SRFIs
    * R7RS file naming conventions
  * [[GreatPrimOpCleanUp]]
