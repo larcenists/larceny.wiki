@@ -1,6 +1,21 @@
 # Features to add, things to do
 
+## v2.xx
+ * FFI
+   * repair FFI bit rot: [[FfiTodo]]
+   * implement FFI for ARMv7
+ * clean up C code
+ * add another build host
+
 ## v1.xx
+ * improve [[ARMv7 code generator|FenceArm]]
+ * [[GreatPrimOpCleanUp]]
+ * [[TwobitCompilerTodo]]
+ * propose new SRFIs
+   * R7RS naming convention for SRFIs
+   * R7RS file naming conventions
+
+## v1.3
  * add [R7RS Red Edition](http://trac.sacrideo.us/wg/wiki/RedEdition) libraries and tests (done)
  * add new SRFIs, especially SRFIs proposed for [Orange Edition](http://trac.sacrideo.us/wg/wiki/OrangeDocket):
    * SRFI 141 (integer division)
@@ -10,18 +25,9 @@
    * SRFI 151 (bitwise operations), not yet final, supersedes SRFI 142
    * SRFI 122 (intervals and arrays)
    * SRFI 146 (immutable maps), not yet final
- * clean up C code
- * improve [[ARMv7 code generator|FenceArm]]
  * update benchmarks
    * add R7RS Red Edition benchmarks
    * run benchmarks on ARMv7
- * add another build host
- * propose new SRFIs
-   * [[immutable texts|ImmutableTexts]] (done, SRFI 135)
-   * R7RS naming convention for SRFIs
-   * R7RS file naming conventions
- * [[GreatPrimOpCleanUp]]
- * [[TwobitCompilerTodo]]
 
 ## v0.99
  * [[R7RS conversion|R7RSconversion]]
@@ -63,7 +69,6 @@
  * [[GarbageFirstTodo]]
 
 ## look into these as time permits
- * [[FfiTodo]]
  * [[LibrariesTodo]]
  * [[InlineNativeAssemblyInMacscheme]]
  * alternative representations for strings (needed by regional collector)
