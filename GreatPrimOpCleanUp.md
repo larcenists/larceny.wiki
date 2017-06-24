@@ -81,11 +81,9 @@ fixnum?
 integer-&gt;char:trusted             ; (must be protected by range/exclusion check)
 char-&gt;integer:chr
 
-&lt;:fix:fix
+&lt;:fix:fix                         ; &gt;:fix:fix implemented by symmetry
 =:fix:fix
-&gt;:fix:fix
-&lt;=:fix:fix
-&gt;=:fix:fix
+&lt;=:fix:fix                        ; &gt;=:fix:fix implemented by symmetry
 
 +:idx:idx
 -:idx:idx
@@ -104,11 +102,9 @@ fxlsh:fix:fix                     ; fxlsh (IAssassin) includes run-time checking
 fxrsha:fix:fix                    ; fxrsha (IAssassin) includes run-time checking
 fxrshl:fix:fix                    ; fxrshl (IAssassin) includes run-time checking
 
-&lt;:flo:flo
+&lt;:flo:flo                         ; &gt;:flo:flo implemented by symmetry
 =:flo:flo
-&gt;:flo:flo
-&lt;=:flo:flo
-&gt;=:flo:flo
+&lt;=:flo:flo                        ; &gt;=:flo:flo implemented by symmetry
 &lt;&gt;:flo:flo                        ; not implemented on IAssassin
 
 +:flo:flo
