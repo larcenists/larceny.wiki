@@ -213,9 +213,8 @@ Larceny does not support SRFI 140, which was proposed as an alternative to SRFI 
 
 ### SRFI 142 (bitwise operations)
 
-SRFI 142 has been superseded by SRFI 151.
+Although Larceny supports SRFI 142, it has been superseded by SRFI 151.  According to SRFI 151, the only difference between these two SRFIs is the semantics of the `bitwise-if` procedure.
 
 ### SRFI 147 (custom macro transformers)
 
 Larceny does not support SRFI 147.
-
