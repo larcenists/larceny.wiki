@@ -1,6 +1,6 @@
 ## Deprecated SRFIs
 
-Larceny v0.99 supports all final SRFIs except for those listed below.  Some of the unsupported SRFIs may be supported in future versions of Larceny, but are listed below to make the list of unsupported final SRFIs complete.
+Larceny v1.3 supports all final SRFIs except for those listed below.  Some of the unsupported SRFIs may be supported in future versions of Larceny, but are listed below to make the list of unsupported final SRFIs complete.
 
 ### SRFI 0 (feature-based conditional expansion construct)
 
@@ -72,7 +72,7 @@ Larceny does not support SRFI 46, which has been superseded by the R7RS.
 
 ### SRFI 47 (array)
 
-Larceny does not support SRFI 47.  It has been superseded by SRFI 63.
+Larceny does not support SRFI 47, which has been superseded by SRFI 63 and SRFI 122.
 
 ### SRFI 49 (indentation-sensitive syntax)
 
@@ -80,7 +80,7 @@ Larceny does not support SRFI 49.
 
 ### SRFI 55 (`require-extension`)
 
-Larceny does not support SRFI 55.  We believe Larceny's autoloading of R7RS/R6RS libraries is a better (and ultimately more portable) solution to the problem addressed by SRFI 55.
+Larceny does not support SRFI 55.  Larceny's autoloading of R7RS/R6RS libraries is a better (and ultimately more portable) solution to the problem addressed by SRFI 55.
 
 ### SRFI 58 (array notation)
 
@@ -88,7 +88,7 @@ Larceny does not support SRFI 58.  Its nonstandard lexical syntax has not caught
 
 ### SRFI 60 (integers as bits)
 
-Although Larceny supports SRFI 60, it has been superseded by a similar set of R6RS procedures, which are likely to run faster in Larceny.  Use the procedures that are exported by the `(rnrs arithmetic bitwise)` library instead of SRFI 60.
+Although Larceny supports SRFI 60, it has been superseded by a similar set of R6RS procedures, which are likely to run faster in Larceny.  Use the procedures that are exported by the `(rnrs arithmetic bitwise)` or `(srfi 151)` libraries instead of SRFI 60.
 
 ### SRFI 62 (s-expression comments)
 
@@ -100,11 +100,11 @@ Although Larceny supports SRFI 66, octet vectors have been superseded by the R6R
 
 ### SRFI 69 (basic hash tables)
 
-Although Larceny supports SRFI 69, that SRFI contains several design errors and several inherent inefficiencies.  For applications that require hashtables that are compatible with `eq?` or `eqv?` comparisons, Larceny's R6RS-style hashtables are likely to be orders of magnitude more efficient than SRFI 69 hashtables.  Use R6RS-style hashtables instead, which are provided by SRFI 126 as well as by ```(rnrs hashtables)```.
+SRFI 69 has been superseded by SRFI 126 and the `(scheme hash-table)` library of R7RS Red Edition.  Although Larceny supports SRFI 69, that SRFI contains several design errors and several inherent inefficiencies.  For applications that require hashtables that are compatible with `eq?` or `eqv?` comparisons, we recommend R6RS hashtables, provided by `(srfi 126)` or `(rnrs hashtables)`, because they are likely to be orders of magnitude more efficient than SRFI 69 hashtables.  In Larceny, the R7RS-style hashtables of `(scheme hash-table)` are interoperable with R6RS-style hashtables, and we have made an effort to reduce (without completely eliminating) the inefficiency of R7RS-style hashtables compared to R6RS-style.
 
 ### SRFI 70 (numbers)
 
-Larceny does not support SRFI 70, which has been superseded by the R6RS.  Larceny's semantics for numbers is intended to be compatible with the R5RS, R6RS, and R7RS standards.  All of those standards are incompatible with SRFI 70.
+Larceny does not support SRFI 70, which has been superseded by the R6RS and SRFIs 143 and 144.  Larceny's semantics for numbers is intended to be compatible with the R5RS, R6RS, and R7RS standards.  All of those standards are incompatible with SRFI 70.
 
 ### SRFI 71 (extended `let`-syntax for multiple values)
 
@@ -140,11 +140,11 @@ Larceny does not support SRFI 90, which presupposes the deprecated SRFIs 69, 88,
 
 ### SRFI 94 (type-restricted numerical functions)
 
-Larceny does not support SRFI 94, parts of which have been superseded by R6RS standard libraries.  Use the R6RS library procedures instead.
+Larceny does not support SRFI 94, parts of which have been superseded by R6RS standard libraries and SRFIs 143 and 144.
 
 ### SRFI 95 (sorting and merging)
 
-Although Larceny supports SRFI 95, its most important features have been superseded by an R6RS standard library and by SRFI 132.  Use the R6RS sorting procedures or SRFI 132 instead.
+Although Larceny supports SRFI 95, its most important features have been superseded by an R6RS standard library, SRFI 132, and the `(scheme sort)` library of R7RS Red Edition.
 
 ### SRFI 97 (SRFI libraries)
 
@@ -179,7 +179,7 @@ Larceny does not support SRFI 107, SRFI 108, SRFI 109, or SRFI 110.
 Although Larceny supports SRFI 114, it has been superseded by SRFI 128.
 
 ### SRFI 118 (simple adjustable-size strings)
-### SRFI 119 (wisp: simpler indentation-sensitive scheme )
+### SRFI 119 (wisp: simpler indentation-sensitive scheme)
 
 Larceny does not support SRFI 118 or SRFI 119.
 
@@ -189,4 +189,33 @@ Larceny does not yet support SRFI 120.
 
 ### SRFI 130 (cursor-based string library)
 
-In Larceny, string cursors are the same as string indexes, but using the low-level operations on string cursors will be slower than using arithmetic operations on string indexes.  SRFI 130 provides several useful features, however, and the only reason it appears within this list of deprecated SRFIs is that it promotes the idea that string cursors are faster than string indexes, which is just not true in Larceny and is unlikely to become true in most other native-code implementations of R7RS and R6RS Scheme.
+Although Larceny supports SRFI 130, it has been superseded by SRFI 135 and `(scheme text)`, which is now part of R7RS Red Edition.  In Larceny, the string cursors of SRFI 130 are the same as string indexes, but using the low-level operations on string cursors will be slower than using arithmetic operations on string indexes.  SRFI 130 is deprecated because it promotes the idea that string cursors are faster than string indexes, which is just not true in Larceny and is unlikely to become true in most other native-code implementations of R7RS and R6RS Scheme.
+
+### SRFI 136 (extensible record types)
+
+This record system is fundamentally incompatible with Larceny's implementation of the R7RS, R6RS, SRFI 9, SRFI 99, and SRFI 131 record systems.
+
+### SRFI 137 (minimal unique types)
+
+The primitive mechanisms provided by this SRFI are redundant with the more sophisticated facilities provided by the R7RS, R6RS, SRFI 9, SRFI 99, and SRFI 131 record systems.
+
+### SRFI 138 (compiling Scheme programs to executables)
+
+Larceny does not yet support SRFI 138.
+
+### SRFI 139 (syntax parameters)
+
+Larceny does not support SRFI 139.
+
+### SRFI 140 (immutable strings)
+
+Larceny does not support SRFI 140, which was proposed as an alternative to SRFI 135 for the R7RS Red Edition ballot.  SRFI 135 was adopted, and became `(scheme text)` in R7RS Red Edition.
+
+### SRFI 142 (bitwise operations)
+
+SRFI 142 has been superseded by SRFI 151.
+
+### SRFI 147 (custom macro transformers)
+
+Larceny does not support SRFI 147.
+
