@@ -193,11 +193,11 @@ Although Larceny supports SRFI 130, it has been superseded by SRFI 135 and `(sch
 
 ### SRFI 136 (extensible record types)
 
-This record system is fundamentally incompatible with Larceny's implementation of the R7RS, R6RS, SRFI 9, SRFI 99, and SRFI 131 record systems.
+Although Larceny supports SRFI 136, its record system is fundamentally incompatible with Larceny's implementation of the R7RS, R6RS, SRFI 9, SRFI 99, and SRFI 131 record systems.
 
 ### SRFI 137 (minimal unique types)
 
-The primitive mechanisms provided by this SRFI are redundant with the more sophisticated facilities provided by the R7RS, R6RS, SRFI 9, SRFI 99, and SRFI 131 record systems.
+Although Larceny supports SRFI 137, its primitive mechanisms are both redundant with and incompatible with the more sophisticated facilities provided by the R7RS, R6RS, SRFI 9, SRFI 99, and SRFI 131 record systems.
 
 ### SRFI 138 (compiling Scheme programs to executables)
 
