@@ -1,6 +1,6 @@
 # Deprecated Features
 
-> [**Deprecate**](http://machaut.uchicago.edu/?resource=Webster%27s&word=deprecate&use1913=on)
+> [**Deprecate**](http://www.definitions.net/definition/DEPRECATE)
 >
 > To pray against, as an evil;
 > to seek to avert by prayer;
