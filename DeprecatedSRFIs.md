@@ -199,10 +199,6 @@ Although Larceny supports SRFI 136, its record system is fundamentally incompati
 
 Although Larceny supports SRFI 137, its primitive mechanisms are both redundant with and incompatible with the more sophisticated facilities provided by the R7RS, R6RS, SRFI 9, SRFI 99, and SRFI 131 record systems.
 
-### SRFI 138 (compiling Scheme programs to executables)
-
-Larceny does not yet support SRFI 138.
-
 ### SRFI 139 (syntax parameters)
 
 Larceny does not support SRFI 139.
