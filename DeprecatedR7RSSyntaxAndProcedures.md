@@ -8,7 +8,7 @@ We will, however, _deprecate_ features whose inclusion within a standard we beli
 
 ### ```let-syntax```, ```letrec-syntax```
 
-The R7RS specification of these syntaxes reverts to the R5RS semantics in which the expanded body is wrapped within an implicit `let`.  Larceny's implementation of these syntaxes preserves the R6RS semantics in which the macro-expanded body is wrapped within an implicit `begin`, which allows the syntax to expand into definitions that are spliced into any context that allows definitions.  The R6RS semantics is more generally useful, but is not always equivalent to the R7RS semantics when the expanded body begins with one or more definitions.
+The R7RS specification of these syntaxes reverts to the R5RS semantics in which the expanded body is wrapped within an implicit `let`.  Larceny's implementation of these syntaxes preserves the R6RS semantics in which the macro-expanded body is wrapped within an implicit `begin`, which allows the syntax to expand into definitions that are spliced into any context that allows definitions.  The R6RS semantics is more generally useful, but is not always equivalent to the R7RS semantics when the expanded body begins with one or more definitions.  The deprecated semantics for these syntaxes can be obtained by importing the deprecated `(srfi 147)` library.
 
 
 ### ```define-record-type```
