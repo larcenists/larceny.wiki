@@ -217,4 +217,8 @@ Although Larceny supports SRFI 147, it does not "properly" support SRFI 147 beca
 
 ### SRFI 149 (basic syntax-rules template extensions)
 
-Larceny does not implement SRFI 149 because that SRFI describes a semantics that is incompatible with the R6RS extensions to `syntax-rules`, which Larceny has supported for many years.
+Larceny does not support SRFI 149.  SRFI 149 describes an extension to the semantics of R7RS `syntax-rules` that is incompatible with the R6RS semantics of `syntax-rules`, which Larceny has supported for many years.  (If SRFI 149 were an ordinary SRFI, Larceny could support it despite that incompatibility, but SRFI 149 effectively mandates a retrospective change to the R7RS (small) standard by requiring the `syntax-rules` exported by `(scheme base)` to behave as specified by SRFI 149.  That would break some existing code.  More importantly, it would make interoperation between R6RS and R7RS code considerably more awkward.)
+
+### SRFI 150 (hygienic ERR5RS record syntax (reduced))
+
+SRFI 150 describes an alternative to SRFI 131 that is incompatible with the R7RS, R6RS, SRFI 9, SRFI 99, and SRFI 131 record systems as implemented in Larceny.  If Larceny ever supports SRFI 150, it will be deprecated for its incompatibility with prior standards and existing code.
