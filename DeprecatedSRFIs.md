@@ -215,6 +215,10 @@ Although Larceny supports SRFI 142, it has been superseded by SRFI 151.  Accordi
 
 Although Larceny supports SRFI 147, it does not "properly" support SRFI 147 because the `define-syntax`, `let-syntax`, `letrec-syntax`, and `syntax-rules` exported from `(srfi 147)` are not the same as the versions exported from Larceny's implementation of `(scheme base)`.
 
+### SRFI 148 (eager syntax-rules)
+
+Larceny does not support SRFI 148, mainly because Larceny's R7RS/R6RS macro expander has performance bugs that make processing of extraordinarily macro-intensive libraries such as `(srfi 148)` painfully slow.  If you're patient, the sample implementation of SRFI 148 does work in Larceny.
+
 ### SRFI 149 (basic syntax-rules template extensions)
 
 Larceny does not support SRFI 149.  SRFI 149 describes an extension to the semantics of R7RS `syntax-rules` that is incompatible with the R6RS semantics of `syntax-rules`, which Larceny has supported for many years.  (If SRFI 149 were an ordinary SRFI, Larceny could support it despite that incompatibility, but SRFI 149 effectively mandates a retrospective change to the R7RS (small) standard by requiring the `syntax-rules` exported by `(scheme base)` to behave as specified by SRFI 149.  That would break some existing code.  More importantly, it would make interoperation between R6RS and R7RS code considerably more awkward.)
