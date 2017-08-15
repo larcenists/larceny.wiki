@@ -21,41 +21,42 @@ In Larceny v1.3, the `integer?`, `rational?`, and `real?` procedures exported by
 
 That has implications for `integer?` and `rational?` because integers must be rational and rationals must be real.
 
-The R7RS contains a "not authoritative" and "possibly incomplete" list of incompatibilities with R6RS that says the R6RS procedures `real-valued?`, `rational-valued?`, and `integer-valued?` were not adopted.  That list of incompatibilities says nothing about any changes to the semantics of `real?`, `rational?`, or `integer?`.  The fact that three related procedures were mentioned but `real?`, `rational?`, and `integer?` were not suggests to me that the omission of `real?`, `rational?`, and `integer?` from the list of incompatibilities was less likely to be an oversight than the omission of "and `(exact? (imag-part z))`" from the R7RS specification of the `real?` procedure.
+The R7RS contains a "not authoritative" and "possibly incomplete" list of incompatibilities with R6RS that says the R6RS procedures `real-valued?`, `rational-valued?`, and `integer-valued?` were not adopted.  That list of incompatibilities says nothing about any changes to the semantics of `real?`, `rational?`, or `integer?`.  The fact that three related procedures were mentioned but `real?`, `rational?`, and `integer?` were not can be interpreted as evidence suggesting the omission of `real?`, `rational?`, and `integer?` from the list of incompatibilities was less likely to be an oversight than the omission of "and `(exact? (imag-part z))`" from the R7RS specification of the `real?` procedure.
 
 On the other hand, it is possible to argue that both the examples and the list of incompatibilities are "not authoritative" and that the omission of "and `(exact? (imag-part z))`" should be taken as deliberate.  Several members of WG1 have said they do not recall any discussion of this, and there was certainly no discussion when the R7RS was ratified, but at least one R7RS editor believes WG1 deliberately broke backward compatibility and interoperability with R6RS by changing the semantics of the `real?` procedure.
 
 No one has yet come up with a real-world example of portable R7RS code that fails to work with the R6RS semantics.  At least three of Larceny's compiler tables use the R6RS semantics to improve the performance of flonum and compnum arithmetic, so there is a real-world argument for the R6RS semantics and no real-world argument against.
 
-There is, however, a fundamentalist language-lawyer argument that says the R7RS was intended to be incompatible with the R6RS on this matter.  At least one R7RS editor has been making that argument.
+There is, however, a pedantic language-lawyer argument that says the R7RS was intended to be incompatible with the R6RS on this matter.  At least one R7RS editor has been making that argument.
 
-Is there any way to remove this alleged incompatibility by arranging for `-r7strict` mode to be compatible with both the R6RS semantics of `real?` and the seemingly incompatible fundamentalist interpretation of the R7RS?
+Is there any way to remove this alleged incompatibility by arranging for `-r7strict` mode to be compatible with both the R6RS semantics of `real?` and the seemingly incompatible pedantic interpretation of the R7RS?
 
 ----
 
-One approach is to give up on backward compatibility and interoperability by having `-r7strict` mode use a different version of `(scheme base)` in which `real?` has the fundamentalist semantics instead of the R6RS semantics.  That would utterly destroy interoperability because Larceny's library manager does not allow more than one version of a library to be loaded.  It would not be possible to use a library that imports the fundamentalist version of `(scheme base)` in the same program with a library that imports the backward-compatible version of `(scheme base)`.
+One approach is to give up on backward compatibility and interoperability by having `-r7strict` mode use a different version of `(scheme base)` in which `real?` has the pedantic semantics instead of the R6RS semantics.  That would utterly destroy interoperability because Larceny's library manager does not allow more than one version of a library to be loaded.  It would not be possible to use a library that imports the pedantic version of `(scheme base)` in the same program with a library that imports the backward-compatible version of `(scheme base)`.
 
-Maintaining a completely separate set of compiled libraries for `-r7` and `-r7strict` would be a nightmare, so we have to find a solution in which those two modes use the same version of `(scheme base)`.
+Maintaining a completely separate set of compiled libraries for `-r7` and `-r7strict` would create many new opportunities for confusion and bugs, so we need to find a solution in which those two modes use the same version of `(scheme base)`.
 
 We'd like to find a solution in which all differences between `-r7` and `-r7strict` are controlled by a run-time switch, as in Larceny 1.3.  That would allow both modes to use the same compiled libraries.
 
 The behavior of `real?` could be made sensitive to the mode using a run-time switch.  That would be a practical solution for interpreters, but it is not feasible for optimizing compilers that rely on properties of `real?` at compile time.
 
-We need a solution in which `(zero? (imag-part (make-rectangular x1 0.0)))` is false.
+To implement the pedantic interpretation of R7RS without breaking backward compatibility and interoperability, we need a solution in which `(zero? (imag-part (make-rectangular x1 0.0)))` is false.
 
 The R7RS specification of `make-rectangular` implies `(imag-part (make-rectangular x1 0.0))` is 0.0, so we need a solution in which `(zero? 0.0)` is false.
 
-That appears to be compatible with the R7RS.  So far as I can tell, the R7RS does not require `(= 0 0.0)` to be true any more than it requires `(= #e1e23 1e23)` to be true.
+That appears to be compatible with the R7RS.  The R7RS does not require `(= 0 0.0)` to be true any more than it requires `(= #e1e23 1e23)` to be true.
 
 The R7RS does require `(= +0.0 -0.0)` to be true.  The R7RS does not require `(eqv? +0.0 -0.0)` to be true.
 
-The best solution I have been able to come up with achieves binary compatibility between the modes by using IEEE arithmetic in the usual R7RS mode but a significant variation of IEEE arithmetic in `-r7strict` mode.  In `-r7strict` mode, the binary representations of +0.0 and -0.0 are re-interpreted as a very small but positive inexact number.  This can be done by examining the run-time mode switch only in mixed-mode arithmetic comparisons, conversions from inexact to exact, conversions between inexact numbers and strings, and in the `ceiling` procedure:
+The best solution we have been able to come up with achieves binary compatibility between the modes by using IEEE arithmetic in the usual R7RS mode but a variation of IEEE arithmetic in `-r7strict` mode.  In `-r7strict` mode, the binary representations of +0.0 and -0.0 are re-interpreted as a very small but positive inexact number.  This can be done by examining the run-time mode switch only in mixed-mode arithmetic comparisons, conversions from inexact to exact, conversions between inexact numbers and strings, and in the `ceiling` and `integer?` procedures:
 
 * `(exact +0.0)` and `(exact -0.0)` return #e1e-999
 * IEEE arithmetic operations deliver results consistent with that re-interpretation
 * IEEE floating-point comparisons deliver results consistent with that re-interpretation, except
-* `(ceiling +0.0)` and `(ceiling -0.0)` will need to return 1.0
-* mixed-mode arithmetic comparisons can be made consistent with that re-interpretation using a run-time mode switch
+  * `(ceiling +0.0)` and `(ceiling -0.0)` will need to return 1.0
+  * `(integer? +0.0)` and `(integer? -0.0)` will need to return false
+* mixed-mode arithmetic comparisons can be made consistent with that re-interpretation using a run-time mode switch in the mixed-mode contagion routines
 * `(number->string +0.0)` returns `"1e-999"`
 * `(number->string -0.0)` returns `"1e-0999"`
 * `(string->number "1e-0999")` returns the equivalent of -0.0 (for write/read invariance)
