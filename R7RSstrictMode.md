@@ -54,8 +54,10 @@ The best solution we have been able to come up with achieves binary compatibilit
 * `(exact +0.0)` and `(exact -0.0)` return #e1e-999
 * IEEE arithmetic operations deliver results consistent with that re-interpretation
 * IEEE floating-point comparisons deliver results consistent with that re-interpretation, except
-  * `(ceiling +0.0)` and `(ceiling -0.0)` will need to return 1.0
+  * `(zero? +0.0)` and `(zero? -0.0)` will need to return false
+  * `(positive? +0.0)` and `(positive? -0.0)` will need to return true
   * `(integer? +0.0)` and `(integer? -0.0)` will need to return false
+  * `(ceiling +0.0)` and `(ceiling -0.0)` will need to return 1.0
 * mixed-mode arithmetic comparisons can be made consistent with that re-interpretation using a run-time mode switch in the mixed-mode contagion routines
 * `(number->string +0.0)` returns `"1e-999"`
 * `(number->string -0.0)` returns `"1e-0999"`
