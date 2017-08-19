@@ -83,5 +83,7 @@ The double precision C equivalents of SRFI 144 procedures take IEEE-754 double p
 * `(flpositive? 0.0)` should return false rather than true
 * `(flinteger? 0.0)` should return true rather than false
 * `(flceiling 0.0)` should return Larceny's best approximation to 0.0 rather than 1.0
+* `(flnumerator 0.0)` should return 0.0 rather than 1.0
+* `(fldenominator 0.0)` should return 1.0 rather than +inf.0
 
 That will undoubtedly cause some confusion, but there seems to be no way to avoid confusion when implementing a semantics that satisfies both the backward-compatible R6RS semantics and the pedantic interpretation of R7RS semantics.
