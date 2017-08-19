@@ -25,7 +25,7 @@ Maintaining a completely separate set of compiled libraries for `-r7` and `-r7st
 
 We'd like to find a solution in which all differences between `-r7` and `-r7strict` are controlled by a run-time switch, as in Larceny 1.3.  That would allow both modes to use the same compiled libraries.
 
-The behavior of `real?` could be made sensitive to the mode using a run-time switch.  That would be a practical solution for interpreters, but it is not feasible for optimizing compilers that rely on properties of `real?` at compile time.
+The behavior of `real?` could be made sensitive to the mode using a run-time switch.  That would be a practical solution for interpreters, but is not feasible for optimizing compilers that rely on properties of `real?` at compile time.
 
 To implement the pedantic interpretation of R7RS without breaking backward compatibility and interoperability, we need a solution in which `(zero? (imag-part (make-rectangular x1 0.0)))` is false.
 
@@ -69,3 +69,19 @@ lcm
 ```
 
 Another possibility is to regard +0.0 and -0.0 as very small irrational or even infinitesimal numbers.  We have a lot of freedom here, because the R7RS specification of `exact` says it "may return a rational approximation, or may report an implementation violation" when given an inexact real that is not an integer.
+
+----
+
+SRFI 144 adds constants and procedures for flonum arithmetic.  Its text says
+
+> When a C99 variable, procedure, macro, or operator is specified for a procedure in this SRFI, the semantics of the Scheme variable or procedure are the same as its C equivalent. The definitions given here of such procedures are **informative only**; for precise definitions, users and implementers must consult the Posix or C99 standards. This applies particularly to the behavior of these procedures on -0.0, +inf.0, -inf.0, and +nan.0. However, conformance to this SRFI does not require that these numbers exist or are flonums.
+
+The double precision C equivalents of SRFI 144 procedures take IEEE-754 double precision arguments and deliver IEEE-754 double precision numbers as results.  That means the 1e-999 value used to approximate 0.0 in Larceny's `-r7strict` mode must be converted to IEEE double precision zero when passed as an argument, and must be obtained as a result only by converting from IEEE double precision zero.  Although Larceny implements some SRFI 144 procedures without calling C functions, it seems best to implement those procedures as though they called C functions.  A similar argument holds for the constants.  That has the following implications for `-r7strict` mode:
+
+* fl-least should be Larceny's best approximation to the least positive IEEE-754 double precision number, rather than 1e-999
+* `(flzero? 0.0)` should return true rather than false
+* `(flpositive? 0.0)` should return false rather than true
+* `(flinteger? 0.0)` should return true rather than false
+* `(flceiling 0.0)` should return Larceny's best approximation to 0.0 rather than 1.0
+
+That will undoubtedly cause some confusion, but there seems to be no way to avoid confusion when implementing a semantics that satisfies both the backward-compatible R6RS semantics and the pedantic interpretation of R7RS semantics.
