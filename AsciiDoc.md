@@ -1,14 +1,15 @@
 We have been using [asciidoc](http://www.methods.co.nz/asciidoc/) to produce Larceny's
 user manual.
 
+To Will's surprise, that tool chain still works well enough to produce documentation.
+
 Issues:
  * The link given above is now dead; see more about this below.
- * Will hasn't been able to get the current version of `asciidoc` to work with `a2x`. 
  * The macro definition syntax is horrid, making macro definitions fragile.
  * Index.  How do we format entries so we get a
     nice index of all of the procedures at the end of the
    document?
- * Felix was able to produce an automatic table of contents by going through the docbook build path rather than the built in html generation path, but that uses `a2x`, which no longer works.
+ * Felix was able to produce an automatic table of contents by going through the docbook build path rather than the built in html generation path, but that uses `a2x`, which no longer works. (Or does it? It looks as though a2x version 10.2.0 is working well enough to produce a user manual.)
 
 Current status of [asciidoc](https://asciidoc.org/):
  * It has a new web page, and the link immediately above should work.
