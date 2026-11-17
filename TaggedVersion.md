@@ -1,15 +1,7 @@
-The source code for every public release of Larceny should be tagged in Larceny's Subversion repository.
+The source code for every public release of Larceny should be tagged in Larceny's GitHub repository.
 
-Suppose the revision you want to tag is <revision> (e.g. 5675) and the usual path to the Subversion repository looks like `<path>/svn-archives/trunk/larceny_src`.
-Then the tagging is done in two steps that look like:
-<pre><code>
-% svn mkdir <path>/svn-archives/tags/release-0-963 \
-    -m "Tagging Larceny 0.963 release."
+That should be an annotated tag.
 
+To create an annotated tag locally and push it to GitHub, follow the steps listed for [Tasks 2 and 3 of this tutorial](https://github.com/Opthimo/Understanding-and-Using-Git-Tags/).
 
-% svn copy -r <revision> \
-    <path>/svn-archives/trunk/larceny_src   \
-    <path>/svn-archives/tags/release-0-963  \
-    -m "Tagging Larceny 0.963 release."
-</code></pre>
-
+Alternatively, the annotated tag can be created while drafting a new release. Click on "Releases", then click on "Draft a new release". Then click on "Tag: Select tag", which gives you a "Create new tag" option. That new tag will become effective when the new release is published.
