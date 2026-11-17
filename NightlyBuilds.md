@@ -2,11 +2,13 @@
 
 ## History
 
-Nightly builds are performed on several different machines, with a variety of hardware, operating systems, configurations, and tests.  At present, however, there are no nightly builds for ARM, Windows, or Common Larceny; those systems are built manually.
+Prior to 2019, nightly builds were performed on several different machines, with a variety of hardware, operating systems, configurations, and tests.  This eventually evolved into a nightly build of native Larceny on Will's x86 Linux machine.  There never were any nightly builds for ARM, Windows, or Common Larceny; those systems were built manually.
 
-Collecting and reporting the results of those nightly builds became _ad hoc_ (at best) when a couple of machines failed and our Trac site disappeared.  Will is restructuring the process to create separate scripts for builds, tests, benchmarking, reporting, formatting, and publication.  This will result in a process that does not depend on CDash (or similar software) but is capable of formatting results for publication via CDash.
+Collecting and reporting the results of those nightly builds became _ad hoc_ (at best) when machines failed, our Trac site disappeared, and Will retired from NU.  By then, Will had restructured the process to create separate scripts for builds, tests, benchmarking, reporting, formatting, and publication.  That resulted in a process that did not depend on CDash (or similar software) but was capable of formatting results for publication via CDash.
 
-Some of the machines that run nightly builds do not allow incoming SSH/SFTP, but can initiate outgoing SFTP connections.  That motivates the following process.
+Some of the machines that ran nightly builds did not allow incoming SSH/SFTP, but could initiate outgoing SFTP connections.  That motivated the process outlined below, which is reported here to assist possible future resuscitation of automated reporting of nightly builds.
+
+Following the release of Larceny v2.0, both native and Petit Larceny will be built daily on Will's x86 Linux machine and will be built weekly on Will's MacBook Air.
 
 ## Outline
 
